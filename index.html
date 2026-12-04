@@ -34,6 +34,8 @@
               textMuted: '#6F7780',
               danger: '#D92D20',
               dangerBg: '#FEF3F2',
+              warning: '#B54708',
+              warningBg: '#FFFAEB',
               info: '#0057B8',
               infoBg: '#EFF6FF',
               success: '#12805C',
@@ -77,27 +79,41 @@
         </div>
         <div class="leading-tight">
           <span class="block font-bold text-sm sm:text-base tracking-wide">
-            ศูนย์ปฏิบัติการตรวจวัดสภาวะแวดล้อม
+            ศูนย์บริหารจัดการและเฝ้าระวังสภาวะแวดล้อมในการทำงาน (OHS Environmental Monitoring Center)
           </span>
           <span class="block text-[11px] sm:text-xs text-gray-400">
-            เจ้าหน้าที่ความปลอดภัยในการทำงาน ระดับวิชาชีพ (จป.วิชาชีพ)
+            กลุ่มงานอาชีวเวชกรรม โรงพยาบาลกลาง
           </span>
         </div>
       </a>
 
       <!-- Navigation Links -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
-        <a href="#modules" class="hover:text-ax-yellow transition-colors">เครื่องมือตรวจวัด (3)</a>
-        <a href="#standards" class="hover:text-ax-yellow transition-colors">ค่ามาตรฐานตามกฎหมาย</a>
-        <a href="#guidelines" class="hover:text-ax-yellow transition-colors">แนวทางควบคุมความเสี่ยง</a>
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-gray-300">
+        <a href="#overview" class="hover:text-ax-yellow transition-colors">ความก้าวหน้ารายระบบ</a>
+        <a href="#floorplans" class="hover:text-ax-yellow transition-colors">แปลนผังอาคารประจำชั้น</a>
+        <a href="#modules" class="hover:text-ax-yellow transition-colors">เครื่องมือตรวจวัด</a>
+        <a href="#calibration" class="hover:text-ax-yellow transition-colors">สอบเทียบเครื่องมือ</a>
+        <a href="#standards" class="hover:text-ax-yellow transition-colors">เกณฑ์มาตรฐาน</a>
       </nav>
 
-      <!-- Live System Pill -->
-      <div class="flex items-center gap-2 bg-white/5 border border-white/15 rounded px-3 py-1.5">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span class="font-mono text-[11px] font-semibold tracking-wider text-gray-200 uppercase">
-          OHS · 3 Modules Ready
-        </span>
+      <!-- Live Sync Pill & Action -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="openAdminAuthModal()"
+          id="btn-admin-login-topbar"
+          class="inline-flex items-center gap-1.5 bg-ax-yellow hover:bg-ax-yellowHover text-ax-black text-xs font-bold px-3 py-1.5 rounded transition-colors shadow-sm"
+          title="เข้าสู่ระบบเพื่อจัดการข้อมูล"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <span id="topbar-admin-status-text">เข้าสู่ระบบ</span>
+        </button>
+        <div class="hidden sm:flex items-center gap-2 bg-white/5 border border-white/15 rounded px-2.5 py-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="font-mono text-[10px] font-semibold tracking-wider text-gray-200 uppercase">
+            LIVE MONITOR
+          </span>
+        </div>
       </div>
     </div>
   </header>
@@ -106,52 +122,53 @@
        HERO SECTION (DARK INDUSTRIAL GRID)
   ====================================================================== -->
   <section id="top" class="bg-ax-black text-white relative overflow-hidden bg-tech-grid">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <!-- Left Content -->
         <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-ax-yellow mb-4">
+          <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-ax-yellow mb-3">
             <span class="w-4 h-0.5 bg-ax-yellow inline-block"></span>
-            Professional Safety Officer · Industrial Hygiene
+            Klang Hospital OHS Master Command Hub
           </div>
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] mb-4">
-            ระบบตรวจวัดและประเมิน<br />
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-3">
+            ระบบตรวจวัดและบริหารแผน<br />
             <span class="text-ax-yellow">แสงสว่าง · เสียงดัง · ความร้อน</span>
           </h1>
-          <p class="text-base sm:text-lg text-gray-300 max-w-2xl leading-relaxed mb-7">
-            แพลตฟอร์มปฏิบัติงานสำหรับ <strong>จป.วิชาชีพ</strong> เพื่อการตรวจวัด วิเคราะห์ และเฝ้าระวังสภาวะแวดล้อมในการทำงานเชิงรุก เทียบเกณฑ์มาตรฐานตามกฎหมายความปลอดภัยฯ และสนับสนุนการจัดทำข้อเสนอแนะมาตรการควบคุมความเสี่ยงอย่างเป็นระบบ
+          <p class="text-sm sm:text-base text-gray-300 max-w-2xl leading-relaxed mb-6">
+            ศูนย์กลางการกำกับดูแลเชิงบูรณาการเพื่อการประเมินและเฝ้าระวังสภาวะแวดล้อมในการทำงานตามมาตรฐานวิชาชีพ โดยกลุ่มงานอาชีวเวชกรรมและเจ้าหน้าที่ความปลอดภัยในการทำงานระดับวิชาชีพ ผสานการบริหารจัดการนัดหมายตรวจวัด 3 มิติร่วมกับผังโครงสร้างอาคาร (ชั้น U – 21) เพื่อควบคุมความเสี่ยงด้านอาชีวอนามัยและธำรงความสอดคล้องตามข้อกำหนดของกฎหมายอย่างมีประสิทธิภาพ
           </p>
 
           <!-- Quick Action Buttons -->
-          <div class="flex flex-wrap gap-3">
-            <a href="#modules" class="inline-flex items-center gap-2 bg-ax-yellow hover:bg-ax-yellowHover text-ax-black font-bold text-sm px-5 py-3 rounded transition-colors">
-              เข้าสู่เครื่องมือตรวจวัด
+          <div class="flex flex-wrap gap-2.5">
+            <a href="#overview" class="inline-flex items-center gap-2 bg-ax-yellow hover:bg-ax-yellowHover text-ax-black font-bold text-xs sm:text-sm px-4 py-2.5 rounded transition-colors">
+              ดูหลอดความก้าวหน้ารายระบบ
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </a>
-            <a href="#standards" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm px-5 py-3 rounded transition-colors">
-              ตรวจสอบค่ามาตรฐานกฎหมาย
+            <a href="#floorplans" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded transition-colors">
+              <svg class="w-4 h-4 text-ax-yellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+              เปิดแปลนผังอาคาร (ชั้น U–21)
             </a>
           </div>
         </div>
 
-        <!-- Right Metadata Panel -->
+        <!-- Right Hospital Quick Stats Card -->
         <div class="lg:col-span-5">
-          <div class="bg-white/[0.04] border border-white/15 border-l-4 border-l-ax-yellow rounded p-5 sm:p-6 text-sm">
-            <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-gray-400">Legal Basis</span>
-              <span class="font-medium text-white text-right">กฎกระทรวงฯ ความร้อน แสง เสียง พ.ศ. 2559</span>
+          <div class="bg-white/[0.04] border border-white/15 border-l-4 border-l-ax-yellow rounded-lg p-5 text-sm space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-white/10">
+              <span class="text-xs text-gray-400">สถานพยาบาล / หน่วยงาน</span>
+              <span class="font-bold text-white text-right">โรงพยาบาลกลาง สำนักการแพทย์</span>
             </div>
-            <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-gray-400">Role / Scope</span>
-              <span class="font-medium text-white text-right">จป.วิชาชีพ (ตรวจประเมินและเฝ้าระวัง)</span>
+            <div class="flex items-center justify-between pb-2 border-b border-white/10">
+              <span class="text-xs text-gray-400">รอบปีงบประมาณที่ดำเนินงาน</span>
+              <span id="display-fiscal-year" class="font-mono text-xs text-ax-yellow font-bold bg-white/10 px-2.5 py-0.5 rounded border border-ax-yellow/40">ปีงบประมาณ 2569 - 2570</span>
             </div>
-            <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-gray-400">Parameters</span>
-              <span class="font-mono text-xs text-ax-yellow font-semibold">LUX · dB(A) · WBGT</span>
+            <div class="flex items-center justify-between pb-2 border-b border-white/10">
+              <span class="text-xs text-gray-400">ผังพื้นที่รับผิดชอบ</span>
+              <span class="font-mono text-xs text-white">22 ชั้น (ชั้น U, ชั้น 1 – 21)</span>
             </div>
             <div class="flex items-center justify-between">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-gray-400">Inspection Date</span>
-              <span id="live-clock" class="font-mono text-xs text-gray-200">--</span>
+              <span class="text-xs text-gray-400">สถานะซิงค์ข้อมูล</span>
+              <span id="sync-timestamp" class="font-mono text-[11px] text-emerald-400">ซิงค์แล้วล่าสุด: วันนี้</span>
             </div>
           </div>
         </div>
@@ -162,20 +179,592 @@
   <!-- =====================================================================
        MAIN CONTENT CONTAINER
   ====================================================================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16 sm:space-y-20">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12 sm:space-y-16">
 
     <!-- ===================================================================
-         SECTION 01: MONITORING MODULES (LUX, SOUND, WBGT)
+         SECTION 01: SEPARATE HIGH-CONTRAST PROGRESS BARS BY DOMAIN
     ==================================================================== -->
-    <section id="modules">
-      <!-- Section Header -->
+    <section id="overview" class="scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b-2 border-ax-black mb-6">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-ax-textMuted block mb-0.5">
+            01 / Monitoring Progress Matrix
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-ax-black flex items-center gap-2">
+            หลอดความก้าวหน้าการตรวจวัด
+          </h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="openAdminAuthModal()"
+            class="bg-ax-black hover:bg-ax-charcoal text-white font-semibold text-xs px-3.5 py-2 rounded border border-ax-black inline-flex items-center gap-1.5 transition-colors shadow-sm"
+          >
+            <svg class="w-3.5 h-3.5 text-ax-yellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span id="btn-admin-edit-text">จัดการยอดตรวจ &amp; ปีงบ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Independent High-Contrast Progress Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- DOMAIN 1: LUX PROGRESS CARD -->
+        <div class="bg-white border-2 border-ax-border border-t-8 border-t-ax-yellow rounded-xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-black bg-ax-black text-ax-yellow px-2.5 py-1 rounded tracking-wide shadow-xs">
+                MOD-01 · LUX
+              </span>
+              <span id="lux-percent-badge" class="font-mono text-sm font-black text-ax-black bg-ax-yellow px-3 py-1 rounded-md shadow-xs border border-ax-black/10 animate-pulse">
+                47.3%
+              </span>
+            </div>
+            
+            <h3 class="text-lg font-black text-ax-black tracking-tight mb-0.5">ตรวจวัดความเข้มแสงสว่าง</h3>
+            <p id="lux-fiscal-card-label" class="text-xs text-ax-textSecondary font-medium mb-4">แผนตรวจประจำปีงบประมาณ 2570</p>
+
+            <!-- Ultra-Visible Contrast Lux Progress Bar with Continuous Pulse -->
+            <div class="space-y-2 mb-5 bg-ax-bg/70 p-3.5 rounded-lg border border-ax-border">
+              <div class="flex justify-between items-baseline text-xs">
+                <span class="text-ax-textSecondary font-bold">อัตราความสำเร็จ</span>
+                <span id="lux-progress-ratio" class="font-mono font-extrabold text-ax-black text-sm">43 / 91 หน่วยงาน</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-5 overflow-hidden border-2 border-ax-black/20 p-0.5 shadow-inner">
+                <div id="lux-progress-bar" class="bg-gradient-to-r from-amber-400 via-ax-yellow to-amber-300 h-full rounded-full transition-all duration-700 relative shadow-sm" style="width: 47.3%;">
+                  <div class="absolute inset-0 bg-white/40 animate-[pulse_1.5s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
+                  <div class="absolute top-0 right-0 bottom-0 w-2 bg-white/80 rounded-full shadow-lg"></div>
+                </div>
+              </div>
+              <div class="flex justify-between text-[11px] font-mono text-ax-textMuted pt-0.5">
+                <span>0%</span>
+                <span class="font-bold text-ax-black">เป้าหมาย 100%</span>
+              </div>
+            </div>
+
+            <!-- Stats Metrics -->
+            <div class="grid grid-cols-3 gap-2 text-center mb-4">
+              <div class="bg-gray-100 border border-gray-200 rounded-lg p-2.5">
+                <span class="block text-[10px] text-ax-textMuted font-bold">แผนทั้งหมด</span>
+                <span id="lux-total" class="font-mono text-lg font-black text-ax-black">91</span>
+              </div>
+              <div class="bg-emerald-100/70 border border-emerald-300 rounded-lg p-2.5">
+                <span class="block text-[10px] text-emerald-800 font-bold">ตรวจเสร็จ</span>
+                <span id="lux-done" class="font-mono text-lg font-black text-emerald-700">43</span>
+              </div>
+              <div class="bg-amber-100/70 border border-amber-300 rounded-lg p-2.5">
+                <span class="block text-[10px] text-amber-900 font-bold">รอดำเนินการ</span>
+                <span id="lux-pending" class="font-mono text-lg font-black text-amber-700">48</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-ax-border flex items-center justify-between gap-2">
+            <span class="text-[11px] text-ax-textSecondary">ขอเลื่อนตรวจ: <strong id="lux-postpone" class="text-ax-black font-bold font-mono">0</strong> หน่วย</span>
+            <a
+              href="https://thirut2429.github.io/Lux-Monitoring/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-xs font-extrabold text-ax-black bg-ax-yellowSoft hover:bg-ax-yellow px-2.5 py-1 rounded transition-colors"
+            >
+              เปิดระบบนัดแสง ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- DOMAIN 2: SOUND PROGRESS CARD -->
+        <div class="bg-white border-2 border-ax-border border-t-8 border-t-ax-black rounded-xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-black bg-ax-black text-ax-yellow px-2.5 py-1 rounded tracking-wide shadow-xs">
+                MOD-02 · dB(A)
+              </span>
+              <span id="sound-percent-badge" class="font-mono text-sm font-black text-white bg-ax-black px-3 py-1 rounded-md shadow-xs animate-pulse">
+                1.1%
+              </span>
+            </div>
+
+            <h3 class="text-lg font-black text-ax-black tracking-tight mb-0.5">ตรวจวัดเสียง &amp; อนุรักษ์การได้ยิน</h3>
+            <p id="sound-fiscal-card-label" class="text-xs text-ax-textSecondary font-medium mb-4">แผนตรวจเสียง ปีงบ 70 รายเดือน</p>
+
+            <!-- Ultra-Visible Contrast Sound Progress Bar with Pulse -->
+            <div class="space-y-2 mb-5 bg-ax-bg/70 p-3.5 rounded-lg border border-ax-border">
+              <div class="flex justify-between items-baseline text-xs">
+                <span class="text-ax-textSecondary font-bold">อัตราความสำเร็จ</span>
+                <span id="sound-progress-ratio" class="font-mono font-extrabold text-ax-black text-sm">1 / 89 รายการ</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-5 overflow-hidden border-2 border-ax-black/20 p-0.5 shadow-inner">
+                <div id="sound-progress-bar" class="bg-gradient-to-r from-gray-900 via-neutral-700 to-ax-black h-full rounded-full transition-all duration-700 relative shadow-sm" style="width: 1.1%;">
+                  <div class="absolute inset-0 bg-ax-yellow/30 animate-[pulse_1.5s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
+                  <div class="absolute top-0 right-0 bottom-0 w-2 bg-ax-yellow rounded-full shadow-lg"></div>
+                </div>
+              </div>
+              <div class="flex justify-between text-[11px] font-mono text-ax-textMuted pt-0.5">
+                <span>0%</span>
+                <span class="font-bold text-ax-black">เป้าหมาย 100%</span>
+              </div>
+            </div>
+
+            <!-- Stats Metrics -->
+            <div class="grid grid-cols-3 gap-2 text-center mb-4">
+              <div class="bg-gray-100 border border-gray-200 rounded-lg p-2.5">
+                <span class="block text-[10px] text-ax-textMuted font-bold">แผนทั้งหมด</span>
+                <span id="sound-total" class="font-mono text-lg font-black text-ax-black">89</span>
+              </div>
+              <div class="bg-emerald-100/70 border border-emerald-300 rounded-lg p-2.5">
+                <span class="block text-[10px] text-emerald-800 font-bold">ตรวจเสร็จ</span>
+                <span id="sound-done" class="font-mono text-lg font-black text-emerald-700">1</span>
+              </div>
+              <div class="bg-amber-100/70 border border-amber-300 rounded-lg p-2.5">
+                <span class="block text-[10px] text-amber-900 font-bold">รอนัด/เลื่อน</span>
+                <span id="sound-pending" class="font-mono text-lg font-black text-amber-700">88</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-ax-border flex items-center justify-between gap-2">
+            <span class="text-[11px] text-ax-textSecondary">ยืนยันแผนแล้ว: <strong id="sound-confirmed" class="text-ax-black font-bold font-mono">0</strong> หน่วย</span>
+            <a
+              href="https://thirut2429.github.io/Sound-Monitoring/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-xs font-extrabold text-ax-black bg-gray-100 hover:bg-gray-200 px-2.5 py-1 rounded transition-colors"
+            >
+              เปิดระบบนัดเสียง ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- DOMAIN 3: WBGT PROGRESS CARD -->
+        <div class="bg-white border-2 border-ax-border border-t-8 border-t-ax-danger rounded-xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-black bg-ax-black text-ax-yellow px-2.5 py-1 rounded tracking-wide shadow-xs">
+                MOD-03 · WBGT
+              </span>
+              <span id="wbgt-percent-badge" class="font-mono text-sm font-black text-ax-danger bg-red-100 px-3 py-1 rounded-md shadow-xs border border-red-300 animate-pulse">
+                4.7%
+              </span>
+            </div>
+
+            <h3 class="text-lg font-black text-ax-black tracking-tight mb-0.5">ตรวจวัดความร้อนในงาน (WBGT)</h3>
+            <p id="wbgt-fiscal-card-label" class="text-xs text-ax-textSecondary font-medium mb-4">แผนตรวจความร้อน ปีงบประมาณ 2569</p>
+
+            <!-- Ultra-Visible Contrast WBGT Progress Bar with Continuous Pulse -->
+            <div class="space-y-2 mb-5 bg-ax-bg/70 p-3.5 rounded-lg border border-ax-border">
+              <div class="flex justify-between items-baseline text-xs">
+                <span class="text-ax-textSecondary font-bold">อัตราความสำเร็จ</span>
+                <span id="wbgt-progress-ratio" class="font-mono font-extrabold text-ax-black text-sm">4 / 85 หน่วยงาน</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-5 overflow-hidden border-2 border-ax-black/20 p-0.5 shadow-inner">
+                <div id="wbgt-progress-bar" class="bg-gradient-to-r from-red-600 via-rose-500 to-orange-400 h-full rounded-full transition-all duration-700 relative shadow-sm" style="width: 4.7%;">
+                  <div class="absolute inset-0 bg-white/40 animate-[pulse_1.5s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
+                  <div class="absolute top-0 right-0 bottom-0 w-2 bg-white/90 rounded-full shadow-lg"></div>
+                </div>
+              </div>
+              <div class="flex justify-between text-[11px] font-mono text-ax-textMuted pt-0.5">
+                <span>0%</span>
+                <span class="font-bold text-ax-black">เป้าหมาย 100%</span>
+              </div>
+            </div>
+
+            <!-- Stats Metrics -->
+            <div class="grid grid-cols-3 gap-2 text-center mb-4">
+              <div class="bg-gray-100 border border-gray-200 rounded-lg p-2.5">
+                <span class="block text-[10px] text-ax-textMuted font-bold">แผนทั้งหมด</span>
+                <span id="wbgt-total" class="font-mono text-lg font-black text-ax-black">85</span>
+              </div>
+              <div class="bg-emerald-100/70 border border-emerald-300 rounded-lg p-2.5">
+                <span class="block text-[10px] text-emerald-800 font-bold">ตรวจเสร็จ</span>
+                <span id="wbgt-done" class="font-mono text-lg font-black text-emerald-700">4</span>
+              </div>
+              <div class="bg-amber-100/70 border border-amber-300 rounded-lg p-2.5">
+                <span class="block text-[10px] text-amber-900 font-bold">รอนัดตรวจ</span>
+                <span id="wbgt-pending" class="font-mono text-lg font-black text-amber-700">81</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-ax-border flex items-center justify-between gap-2">
+            <span class="text-[11px] text-ax-textSecondary">มีนัดหมายแล้ว: <strong id="wbgt-booked" class="text-ax-black font-bold font-mono">4</strong> หน่วย</span>
+            <a
+              href="https://thirut2429.github.io/WBGT/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-xs font-extrabold text-ax-danger bg-red-50 hover:bg-red-100 px-2.5 py-1 rounded transition-colors"
+            >
+              เปิดระบบนัดความร้อน ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 02: ADVANCED INTERACTIVE FLOOR PLAN WORKSPACE (ชั้น U - 21)
+    ==================================================================== -->
+    <section id="floorplans" class="scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b-2 border-ax-black mb-6">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-ax-textMuted block mb-0.5">
+            02 / Architectural Layout &amp; Hazard Mapping
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-ax-black">
+            แปลนผังอาคารประจำชั้น
+          </h2>
+        </div>
+        <p class="text-xs text-ax-textSecondary max-w-md md:text-right">
+          เครื่องมือวางแผนตั้งจุดตรวจวัด (Sampling Station Marker) ทั้งแสงสว่าง เสียงดัง และความร้อน พร้อมตารางกริดสำรวจระยะ และบันทึกข้อสังเกตประจำชั้น
+        </p>
+      </div>
+
+      <div class="bg-white border-2 border-ax-border rounded-xl shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <!-- Floor Selector Bar -->
+        <aside class="lg:col-span-3 bg-ax-black text-white p-4 border-b lg:border-b-0 lg:border-r border-ax-border flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-ax-yellow font-bold">
+                เลือกชั้นตรวจวัด
+              </span>
+              <span id="selected-floor-badge" class="font-mono text-xs bg-ax-yellow text-ax-black px-2 py-0.5 rounded font-black">
+                ชั้น 1
+              </span>
+            </div>
+            <p class="text-[11px] text-gray-400 mb-3">คลิกเลือกเพื่อเปลี่ยนผังอาคารและบันทึกจุดตรวจ:</p>
+
+            <!-- Floor Selector Chips -->
+            <div class="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-y-auto max-h-[380px] lg:pr-1 pb-2 lg:pb-0 scrollbar-thin">
+              <div id="floor-buttons-container" class="flex lg:flex-col gap-1.5 min-w-max lg:min-w-0">
+                <!-- Dynamically populated buttons -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Floor Quick Summary Box in Sidebar -->
+          <div class="mt-4 pt-3 border-t border-white/10 hidden lg:block text-xs space-y-1.5">
+            <div class="flex justify-between text-gray-300">
+              <span>หมุดจุดตรวจที่ปัก:</span>
+              <span id="sidebar-marker-count" class="font-mono font-bold text-ax-yellow">0 จุด</span>
+            </div>
+            <div class="flex justify-between text-gray-300">
+              <span>สถานะชั้น:</span>
+              <span id="sidebar-floor-status" class="text-emerald-400 font-semibold">ปกติ / พร้อมตรวจ</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Floor Plan Image Viewer Panel -->
+        <div class="lg:col-span-9 p-4 sm:p-6 flex flex-col justify-between bg-ax-bg/50">
+          <!-- Viewer Header Controls & Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-3 border-b border-ax-border">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 id="current-floor-title" class="text-base sm:text-lg font-extrabold text-ax-black">
+                  แปลนผัง: ชั้น 1
+                </h3>
+                <span id="floor-status-tag" class="text-[11px] font-bold bg-white border border-ax-border px-2 py-0.5 rounded-full text-ax-textSecondary">
+                  ชั้นทั่วไป
+                </span>
+              </div>
+              <p class="text-xs text-ax-textMuted mt-0.5">
+                เลือกประเภทสิ่งแวดล้อม (แสง / เสียง / ความร้อน) แล้วคลิกบนผังแปลนเพื่อปักหมุด
+              </p>
+            </div>
+
+            <!-- Practical Plan Toolbar -->
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Mode Switcher: Lighting / Noise Contour / WBGT Heat Map -->
+              <div class="inline-flex items-center bg-ax-black text-white p-1 rounded-lg border border-ax-border shadow-xs text-xs">
+                <span class="text-[10px] text-ax-yellow px-2 font-bold uppercase hidden sm:inline">โหมดผัง:</span>
+                <button
+                  type="button"
+                  onclick="setPlanDisplayMode('lux')"
+                  id="tab-mode-lux"
+                  class="plan-mode-btn px-2.5 py-1 rounded text-xs font-bold bg-ax-yellow text-ax-black transition-all"
+                >
+                  💡 แสงสว่าง
+                </button>
+                <button
+                  type="button"
+                  onclick="setPlanDisplayMode('sound')"
+                  id="tab-mode-sound"
+                  class="plan-mode-btn px-2.5 py-1 rounded text-xs font-medium text-gray-300 hover:text-white transition-all"
+                >
+                  🔊 ผังเสียง (Contour)
+                </button>
+                <button
+                  type="button"
+                  onclick="setPlanDisplayMode('wbgt')"
+                  id="tab-mode-wbgt"
+                  class="plan-mode-btn px-2.5 py-1 rounded text-xs font-medium text-gray-300 hover:text-white transition-all"
+                >
+                  🔥 ผังความร้อน (Heat Map)
+                </button>
+              </div>
+
+              <!-- Sub Controls for Lux Mode -->
+              <div id="lux-controls-group" class="flex flex-wrap items-center gap-1.5">
+                <div class="inline-flex items-center bg-white border border-ax-border rounded p-0.5 text-xs shadow-xs">
+                  <span class="text-[10px] text-ax-textMuted px-2 font-bold uppercase">จุดแสง:</span>
+                  <select id="pin-hazard-type" class="bg-ax-bg border-0 rounded text-xs font-bold text-ax-black p-1 focus:outline-none">
+                    <option value="P">🔵 P (สีฟ้า - มุมห้อง/หัวท้าย)</option>
+                    <option value="Q">🟡 Q (สีเหลือง - ระหว่างโคม/ริมขอบ)</option>
+                    <option value="R">🟣 R (สีม่วง - กึ่งกลางห้อง)</option>
+                    <option value="T">🔴 T (สีแดง - ริมซ้ายขวา/หัวเสา)</option>
+                    <option value="A">🟢 A (สีเขียว - ทางเดิน/สัญจร)</option>
+                  </select>
+                </div>
+
+                <div class="inline-flex items-center bg-white border border-ax-border rounded p-0.5 text-xs shadow-xs">
+                  <span class="text-[10px] text-ax-textMuted px-1.5 font-bold uppercase">การปัก:</span>
+                  <select id="pin-pattern-preset" onchange="onPatternPresetChange(this.value)" class="bg-ax-bg border-0 rounded text-xs font-bold text-ax-black p-1 focus:outline-none">
+                    <option value="single">ปักทีละจุด (Single)</option>
+                    <option value="1.2.1">ชุด 1.2.1 (P, Q, R, T)</option>
+                    <option value="1.2.2">ชุด 1.2.2 (ไฟ 4 จุด)</option>
+                    <option value="corridor_A">แนวทางเดิน (A)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Sub Controls for Sound Contour Mode -->
+              <div id="sound-controls-group" class="hidden flex-wrap items-center gap-1.5">
+                <div class="inline-flex items-center bg-white border border-ax-border rounded p-0.5 text-xs shadow-xs">
+                  <span class="text-[10px] text-ax-textMuted px-2 font-bold">ระดับเสียง:</span>
+                  <input id="input-sound-db" type="number" step="0.5" value="89.0" min="40" max="130" class="w-16 bg-ax-bg border-0 rounded p-1 font-mono font-bold text-xs text-center" />
+                  <span class="text-[10px] text-ax-textMuted pr-2 font-mono">dB(A)</span>
+                </div>
+              </div>
+
+              <!-- Sub Controls for WBGT Heat Map Mode -->
+              <div id="wbgt-controls-group" class="hidden flex-wrap items-center gap-1.5">
+                <div class="inline-flex items-center bg-white border border-ax-border rounded p-0.5 text-xs shadow-xs">
+                  <span class="text-[10px] text-ax-textMuted px-2 font-bold">อุณหภูมิ:</span>
+                  <input id="input-wbgt-temp" type="number" step="0.1" value="32.5" min="20" max="45" class="w-16 bg-ax-bg border-0 rounded p-1 font-mono font-bold text-xs text-center" />
+                  <span class="text-[10px] text-ax-textMuted pr-2 font-mono">°C</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="handlePinModeClick()"
+                id="btn-pin-mode"
+                class="bg-white hover:bg-ax-surfaceAlt text-ax-black border border-ax-border font-semibold text-xs px-2.5 py-1.5 rounded transition-colors inline-flex items-center gap-1"
+                title="คลิกบนรูปภาพเพื่อปักจุด (เฉพาะผู้ดูแลระบบ)"
+              >
+                <svg class="w-3.5 h-3.5 text-ax-danger" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                <span id="pin-btn-text">โหมดปักจุด</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="togglePlanGrid()"
+                id="btn-toggle-grid"
+                class="bg-white hover:bg-ax-surfaceAlt text-ax-black border border-ax-border font-semibold text-xs px-2.5 py-1.5 rounded transition-colors inline-flex items-center gap-1"
+                title="เปิดตารางกริดจำลองจุดวัด"
+              >
+                <svg class="w-3.5 h-3.5 text-ax-textSecondary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16M6 4v16M12 4v16M18 4v16"/></svg>
+                <span id="grid-btn-text">กริด 2x2m</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="togglePlanZoom()"
+                id="btn-toggle-zoom"
+                class="bg-ax-black hover:bg-ax-charcoal text-white font-semibold text-xs px-3 py-1.5 rounded transition-colors inline-flex items-center gap-1"
+              >
+                <svg class="w-3.5 h-3.5 text-ax-yellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                <span id="zoom-text">ขยายแปลน</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Legend Bar based on Mode -->
+          <!-- 1. Lighting Legend (Default) -->
+          <div id="legend-lux" class="plan-legend-bar mb-3 px-3 py-2 bg-ax-surface border border-ax-border rounded-lg flex flex-wrap items-center justify-between gap-3 text-xs shadow-xs">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-4 font-mono font-bold text-ax-black">
+              <span class="text-[11px] font-sans font-extrabold text-ax-textPrimary flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-ax-yellow"></span> สัญลักษณ์ตำแหน่งการวัดแสง รพ. กลาง:
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] shadow-sm font-black ring-1 ring-emerald-700">A</span>
+                <span class="text-[11px] font-sans text-gray-700">ทางเดิน/สัญจร</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-sky-500 text-white flex items-center justify-center text-[10px] shadow-sm font-black ring-1 ring-sky-700">P</span>
+                <span class="text-[11px] font-sans text-gray-700">มุมห้อง/หัวท้าย</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-amber-400 text-ax-black flex items-center justify-center text-[10px] shadow-sm font-black ring-1 ring-amber-600">Q</span>
+                <span class="text-[11px] font-sans text-gray-700">ระหว่างโคม</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center text-[10px] shadow-sm font-black ring-1 ring-purple-800">R</span>
+                <span class="text-[11px] font-sans text-gray-700">กลางห้อง</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-red-600 text-white flex items-center justify-center text-[10px] shadow-sm font-black ring-1 ring-red-800">T</span>
+                <span class="text-[11px] font-sans text-gray-700">ริมซ้ายขวา</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] text-ax-textMuted">
+              <span>(คลิกเพื่อดู/ลบ หรือลากย้ายจุดได้)</span>
+            </div>
+          </div>
+
+          <!-- 2. Noise Contour Legend (Matching Sound-Monitoring Image) -->
+          <div id="legend-sound" class="plan-legend-bar hidden mb-3 px-3 py-2 bg-ax-surface border border-ax-border rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs shadow-xs">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-[11px] font-medium text-ax-black">
+              <span class="font-bold flex items-center gap-1 text-ax-textPrimary">
+                <span class="w-2.5 h-2.5 rounded-full bg-ax-black"></span> เกณฑ์แผนผังแสดงระดับเสียง (Noise Contour Map):
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <span class="w-3.5 h-3.5 rounded bg-red-700 inline-block border border-red-900"></span>
+                <span>≥ 90 dB(A)</span>
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <span class="w-3.5 h-3.5 rounded bg-orange-500 inline-block"></span>
+                <span>85.00 - 89.99</span>
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span>
+                <span>80.00 - 84.99</span>
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <span class="w-3.5 h-3.5 rounded bg-lime-500 inline-block"></span>
+                <span>70.00 - 79.99</span>
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span>
+                <span>< 70 dB(A)</span>
+              </span>
+            </div>
+            <a href="https://thirut2429.github.io/Sound-Monitoring/" target="_blank" class="text-[11px] text-blue-700 hover:underline font-bold">
+              เปิดระบบผังเสียงเต็มจอ ↗
+            </a>
+          </div>
+
+          <!-- 3. WBGT Heat Hazard Legend (Matching WBGT Heat Map Image) -->
+          <div id="legend-wbgt" class="plan-legend-bar hidden mb-3 px-3 py-2 bg-ax-surface border border-ax-border rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs shadow-xs">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-[11px] font-bold">
+              <span class="font-extrabold text-ax-textPrimary flex items-center gap-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span> ผังความร้อนและการแบ่งเขตโซนอันตราย (Hazard Zoning):
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Safe Zone (&lt; 28.0 °C)
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-amber-50 text-amber-800 border border-amber-300 px-2 py-0.5 rounded">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Caution Zone (28.0 - 29.9 °C)
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-orange-50 text-orange-800 border border-orange-300 px-2 py-0.5 rounded">
+                <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span> Warning Zone (30.0 - 31.9 °C)
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-red-50 text-red-800 border border-red-300 px-2 py-0.5 rounded">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse"></span> Danger / Hotspot (≥ 32.0 °C)
+              </span>
+            </div>
+            <a href="https://thirut2429.github.io/WBGT/" target="_blank" class="text-[11px] text-ax-danger hover:underline font-bold">
+              เปิดระบบ WBGT เต็มจอ ↗
+            </a>
+          </div>
+
+          <!-- Image Workspace Container -->
+          <div
+            id="plan-stage"
+            class="relative w-full bg-white border border-ax-border rounded-lg overflow-hidden flex items-center justify-center min-h-[380px] sm:min-h-[460px] select-none"
+            onclick="handleStageClick(event)"
+          >
+            <!-- Loading Indicator -->
+            <div id="plan-loading" class="absolute inset-0 z-30 bg-white/80 backdrop-blur-xs flex flex-col items-center justify-center gap-2">
+              <div class="w-8 h-8 border-3 border-ax-black border-t-ax-yellow rounded-full animate-spin"></div>
+              <span class="text-xs font-semibold text-ax-black font-mono">กำลังโหลดแปลนผัง...</span>
+            </div>
+
+            <!-- Floor Plan Image Element -->
+            <img
+              id="plan-image"
+              src=""
+              alt="Floor Plan"
+              class="max-h-[500px] w-auto max-w-full object-contain transition-transform duration-200"
+            />
+
+            <!-- High-Contrast 2x2m Measurement Grid Overlay -->
+            <div
+              id="plan-grid-overlay"
+              class="hidden absolute inset-0 z-10 pointer-events-none bg-[linear-gradient(to_right,rgba(24,26,27,0.35)_1px,transparent_1px),linear-gradient(to_bottom,rgba(24,26,27,0.35)_1px,transparent_1px)] bg-[size:32px_32px] border-2 border-ax-yellow/80 shadow-inner"
+            >
+              <div class="absolute top-2 left-2 bg-ax-black/90 text-ax-yellow text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-ax-yellow/50">
+                GRID MATRIX: 2m x 2m (IESNA / กรมสวัสดิการฯ)
+              </div>
+            </div>
+
+            <!-- Pins Container (Positioned absolutely over plan image) -->
+            <div id="plan-pins-container" class="absolute inset-0 z-20 pointer-events-none">
+              <!-- Dynamically populated station pins -->
+            </div>
+          </div>
+
+          <!-- Floor Plan Footer Actions & Note -->
+          <div class="mt-3 pt-3 border-t border-ax-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+              <input
+                id="floor-note-input"
+                type="text"
+                placeholder="บันทึกจุดเฝ้าระวังประจำชั้นนี้..."
+                class="bg-white border border-ax-border rounded px-3 py-1.5 text-xs text-ax-textPrimary placeholder-ax-textMuted w-full sm:w-80 focus:outline-none focus:border-ax-black"
+              />
+              <button
+                type="button"
+                onclick="saveFloorNote()"
+                class="bg-ax-black hover:bg-ax-charcoal text-white font-bold text-xs px-3 py-1.5 rounded shrink-0 transition-colors"
+              >
+                บันทึก
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="openSamplingGuideModal()"
+                class="bg-white hover:bg-ax-surfaceAlt text-ax-black border border-ax-border font-bold text-xs px-3 py-1.5 rounded transition-colors inline-flex items-center gap-1 shadow-xs"
+              >
+                <svg class="w-3.5 h-3.5 text-ax-yellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                คู่มือ 6 รูปแบบมาร์กจุด
+              </button>
+              <a
+                id="btn-open-plan-tab"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bg-white hover:bg-ax-surfaceAlt text-ax-textSecondary border border-ax-border font-semibold text-xs px-2.5 py-1.5 rounded transition-colors inline-flex items-center gap-1"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                เปิดไฟล์แปลนเต็ม ↗
+              </a>
+              <button
+                type="button"
+                onclick="clearFloorPins()"
+                class="text-ax-danger hover:underline text-xs font-semibold px-1"
+                title="ลบจุดตรวจทั้งหมดบนชั้นนี้ (Admin Only)"
+              >
+                ล้างหมุดชั้นนี้
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 03: SUB-MONITORING SYSTEMS HUB (LUX, SOUND, WBGT)
+    ==================================================================== -->
+    <section id="modules" class="scroll-mt-20">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b-2 border-ax-black mb-8">
         <div>
           <span class="font-mono text-xs font-semibold uppercase tracking-widest text-ax-textMuted block mb-1">
-            01 / Workplace Monitoring Tools
+            03 / Sub-System Portals
           </span>
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ax-black">
-            เครื่องมือตรวจวัดสภาวะแวดล้อมในการทำงาน
+            เครื่องมือตรวจวัดสภาวะแวดล้อม
           </h2>
         </div>
 
@@ -209,23 +798,20 @@
         <!-- CARD 1: แสงสว่าง (LUX MONITORING) -->
         <article
           class="module-card bg-ax-surface border border-ax-border border-t-4 border-t-ax-yellow rounded shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden"
-          data-keywords="แสง แสงสว่าง lux lighting illumination ลักซ์ สว่าง"
+          data-keywords="แสง แสงสว่าง lux lighting illumination ลักซ์ สว่าง โรงพยาบาลกลาง"
         >
           <div class="p-6">
-            <!-- Top Badge Row -->
             <div class="flex items-center justify-between gap-2 mb-5">
               <span class="font-mono text-xs font-bold bg-ax-black text-ax-yellow px-2.5 py-1 rounded">
                 MOD-01 · LUX
               </span>
               <span class="font-mono text-[11px] font-semibold bg-ax-yellowSoft text-ax-black border border-ax-yellow px-2 py-0.5 rounded">
-                Lighting
+                Lighting Plan
               </span>
             </div>
 
-            <!-- Icon & Title -->
             <div class="flex items-start gap-4 mb-4">
               <div class="w-12 h-12 rounded bg-ax-yellowSoft border border-ax-yellow flex items-center justify-center shrink-0 text-ax-black">
-                <!-- Sun / Lux SVG -->
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <circle cx="12" cy="12" r="4"/>
                   <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
@@ -236,29 +822,27 @@
                   ตรวจวัดความเข้มแสงสว่าง
                 </h3>
                 <p class="font-mono text-xs text-ax-textMuted mt-0.5">
-                  Lux-Monitoring System
+                  thirut2429.github.io/Lux-Monitoring
                 </p>
               </div>
             </div>
 
             <p class="text-sm text-ax-textSecondary leading-relaxed mb-5">
-              ตรวจวัดและประเมินความเข้มของแสงสว่าง ณ จุดปฏิบัติงานและพื้นที่ทั่วไป (หน่วย Lux) เพื่อเทียบเกณฑ์มาตรฐานตามลักษณะงาน ลดความเมื่อยล้าทางสายตา และป้องกันอุบัติเหตุจากทัศนวิสัยไม่เพียงพอ
+              ระบบนัดตรวจความเข้มแสงสว่างโรงพยาบาลกลาง รองรับบันทึกผลตามแผนปีงบ 2570 เชื่อมต่อ Looker Studio Dashboard พร้อมระบบสแกน QR Code ดูรายงานผลทันที
             </p>
 
-            <!-- Technical Spec Box -->
             <div class="bg-ax-bg border border-ax-border rounded p-3.5 space-y-1.5 text-xs mb-2">
               <div class="flex justify-between">
-                <span class="text-ax-textMuted font-mono">UNIT</span>
-                <span class="font-mono font-semibold text-ax-black">Lux (lx)</span>
+                <span class="text-ax-textMuted font-mono">STATUS</span>
+                <span class="font-mono font-semibold text-ax-black">เสร็จ 43 / ทั้งหมด 91 หน่วย</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-ax-textMuted font-mono">BENCHMARK</span>
-                <span class="font-semibold text-ax-black">≥ 100 – 1,000+ Lux (ตามลักษณะงาน)</span>
+                <span class="font-semibold text-ax-black">≥ 100 – 1,000+ Lux</span>
               </div>
             </div>
           </div>
 
-          <!-- Action Footer -->
           <div class="px-6 py-4 bg-ax-bg/60 border-t border-ax-border flex flex-col gap-2.5">
             <a
               href="https://thirut2429.github.io/Lux-Monitoring/"
@@ -266,7 +850,7 @@
               rel="noopener noreferrer"
               class="w-full inline-flex items-center justify-center gap-2 bg-ax-yellow hover:bg-ax-yellowHover text-ax-black font-bold text-sm px-4 py-2.5 rounded transition-colors"
             >
-              เปิดระบบตรวจวัดแสง
+              เปิดระบบตรวจวัดแสง (เว็บหลัก)
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5H3v16h16v-2"/></svg>
             </a>
             <div class="grid grid-cols-2 gap-2">
@@ -276,7 +860,7 @@
                 class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-ax-black hover:text-white text-ax-black border border-ax-border hover:border-ax-black font-semibold text-xs px-3 py-2 rounded transition-colors"
               >
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                เปิดดูในหน้านี้
+                พรีวิวในหน้านี้
               </button>
               <button
                 type="button"
@@ -290,26 +874,23 @@
           </div>
         </article>
 
-        <!-- CARD 2: เสียง (SOUND MONITORING) -->
+        <!-- CARD 2: เสียง (SOUND MONITORING & HCP) -->
         <article
           class="module-card bg-ax-surface border border-ax-border border-t-4 border-t-ax-black rounded shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden"
-          data-keywords="เสียง เสียงดัง sound noise db decibel เดซิเบล twa"
+          data-keywords="เสียง เสียงดัง sound noise db decibel เดซิเบล twa hcp noise contour"
         >
           <div class="p-6">
-            <!-- Top Badge Row -->
             <div class="flex items-center justify-between gap-2 mb-5">
               <span class="font-mono text-xs font-bold bg-ax-black text-ax-yellow px-2.5 py-1 rounded">
                 MOD-02 · dB(A)
               </span>
               <span class="font-mono text-[11px] font-semibold bg-ax-infoBg text-ax-info border border-blue-200 px-2 py-0.5 rounded">
-                Noise Exposure
+                Noise &amp; HCP Plan
               </span>
             </div>
 
-            <!-- Icon & Title -->
             <div class="flex items-start gap-4 mb-4">
               <div class="w-12 h-12 rounded bg-ax-infoBg border border-blue-200 flex items-center justify-center shrink-0 text-ax-info">
-                <!-- Sound Wave SVG -->
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
@@ -317,32 +898,30 @@
               </div>
               <div>
                 <h3 class="text-xl font-extrabold text-ax-black leading-snug">
-                  ตรวจวัดระดับเสียง
+                  ตรวจวัดระดับเสียง (HCP)
                 </h3>
                 <p class="font-mono text-xs text-ax-textMuted mt-0.5">
-                  Sound-Monitoring System
+                  thirut2429.github.io/Sound-Monitoring
                 </p>
               </div>
             </div>
 
             <p class="text-sm text-ax-textSecondary leading-relaxed mb-5">
-              ตรวจวัดและวิเคราะห์ระดับเสียงเฉลี่ยตลอดระยะเวลาการทำงาน (TWA) และระดับเสียงสูงสุด (Peak) เพื่อประเมินความเสี่ยงต่อการสูญเสียการได้ยิน และกำหนดเขตพื้นที่โครงการอนุรักษ์การได้ยิน (HCP)
+              ระบบบริหารจัดการความปลอดภัยด้านเสียงและอนุรักษ์การได้ยิน (HCP) พร้อมเครื่องมือคำนวณ NRR &amp; PPE, TWA &amp; Dose, ผัง Noise Contour Map และนัดหมายตรวจเสียงรายเดือน
             </p>
 
-            <!-- Technical Spec Box -->
             <div class="bg-ax-bg border border-ax-border rounded p-3.5 space-y-1.5 text-xs mb-2">
               <div class="flex justify-between">
-                <span class="text-ax-textMuted font-mono">UNIT</span>
-                <span class="font-mono font-semibold text-ax-black">dB(A) / TWA 8 hr</span>
+                <span class="text-ax-textMuted font-mono">STATUS</span>
+                <span class="font-mono font-semibold text-ax-black">เสร็จ 1 / แผน 89 รายการ</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-ax-textMuted font-mono">LIMIT</span>
-                <span class="font-semibold text-ax-black">≤ 85 dB(A) (เฉลี่ย 8 ชม.)</span>
+                <span class="text-ax-textMuted font-mono">CRITICAL</span>
+                <span class="font-semibold text-ax-black">Action Level ≥ 85 dB(A)</span>
               </div>
             </div>
           </div>
 
-          <!-- Action Footer -->
           <div class="px-6 py-4 bg-ax-bg/60 border-t border-ax-border flex flex-col gap-2.5">
             <a
               href="https://thirut2429.github.io/Sound-Monitoring/"
@@ -350,7 +929,7 @@
               rel="noopener noreferrer"
               class="w-full inline-flex items-center justify-center gap-2 bg-ax-black hover:bg-ax-charcoal text-white font-bold text-sm px-4 py-2.5 rounded transition-colors"
             >
-              เปิดระบบตรวจวัดเสียง
+              เปิดระบบตรวจวัดเสียง (เว็บหลัก)
               <svg class="w-4 h-4 text-ax-yellow" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5H3v16h16v-2"/></svg>
             </a>
             <div class="grid grid-cols-2 gap-2">
@@ -360,7 +939,7 @@
                 class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-ax-black hover:text-white text-ax-black border border-ax-border hover:border-ax-black font-semibold text-xs px-3 py-2 rounded transition-colors"
               >
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                เปิดดูในหน้านี้
+                พรีวิวในหน้านี้
               </button>
               <button
                 type="button"
@@ -377,23 +956,20 @@
         <!-- CARD 3: ความร้อน (WBGT) -->
         <article
           class="module-card bg-ax-surface border border-ax-border border-t-4 border-t-ax-danger rounded shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden"
-          data-keywords="ความร้อน ร้อน wbgt heat thermal temperature อุณหภูมิ"
+          data-keywords="ความร้อน ร้อน wbgt heat thermal temperature อุณหภูมิ heat map"
         >
           <div class="p-6">
-            <!-- Top Badge Row -->
             <div class="flex items-center justify-between gap-2 mb-5">
               <span class="font-mono text-xs font-bold bg-ax-black text-ax-yellow px-2.5 py-1 rounded">
                 MOD-03 · WBGT
               </span>
               <span class="font-mono text-[11px] font-semibold bg-ax-dangerBg text-ax-danger border border-red-200 px-2 py-0.5 rounded">
-                Heat Stress
+                Heat Stress Plan
               </span>
             </div>
 
-            <!-- Icon & Title -->
             <div class="flex items-start gap-4 mb-4">
               <div class="w-12 h-12 rounded bg-ax-dangerBg border border-red-200 flex items-center justify-center shrink-0 text-ax-danger">
-                <!-- Thermometer SVG -->
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"/>
                   <circle cx="11.5" cy="17.5" r="1.5" fill="currentColor"/>
@@ -404,29 +980,27 @@
                   ตรวจวัดความร้อน (WBGT)
                 </h3>
                 <p class="font-mono text-xs text-ax-textMuted mt-0.5">
-                  Wet Bulb Globe Temperature
+                  thirut2429.github.io/WBGT
                 </p>
               </div>
             </div>
 
             <p class="text-sm text-ax-textSecondary leading-relaxed mb-5">
-              ประเมินดัชนีความร้อน WBGT ตามระดับภาระงาน (เบา / ปานกลาง / หนัก) เพื่อวางแผนการหมุนเวียนงาน กำหนดรอบพัก และป้องกันอันตรายจากความเครียดเนื่องจากความร้อน (Heat Stress)
+              ระบบบริหารแผนและผลตรวจวัดความร้อนในการทำงาน (WBGT) เชื่อมโยง Google Sheet, ผัง Heat Map, แบบ รสส. 1 และระบบนัดวันตรวจล่วงหน้า 2 ชั่วโมง
             </p>
 
-            <!-- Technical Spec Box -->
             <div class="bg-ax-bg border border-ax-border rounded p-3.5 space-y-1.5 text-xs mb-2">
               <div class="flex justify-between">
-                <span class="text-ax-textMuted font-mono">UNIT</span>
-                <span class="font-mono font-semibold text-ax-black">°C (WBGT Index)</span>
+                <span class="text-ax-textMuted font-mono">STATUS</span>
+                <span class="font-mono font-semibold text-ax-black">เสร็จ 4 / ในแผน 85 หน่วย</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-ax-textMuted font-mono">LIMIT</span>
+                <span class="text-ax-textMuted font-mono">CRITICAL</span>
                 <span class="font-semibold text-ax-black">≤ 30°C / 32°C / 34°C</span>
               </div>
             </div>
           </div>
 
-          <!-- Action Footer -->
           <div class="px-6 py-4 bg-ax-bg/60 border-t border-ax-border flex flex-col gap-2.5">
             <a
               href="https://thirut2429.github.io/WBGT/"
@@ -434,7 +1008,7 @@
               rel="noopener noreferrer"
               class="w-full inline-flex items-center justify-center gap-2 bg-ax-black hover:bg-ax-charcoal text-white font-bold text-sm px-4 py-2.5 rounded transition-colors"
             >
-              เปิดระบบตรวจวัดความร้อน
+              เปิดระบบตรวจวัดความร้อน (เว็บหลัก)
               <svg class="w-4 h-4 text-ax-yellow" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5H3v16h16v-2"/></svg>
             </a>
             <div class="grid grid-cols-2 gap-2">
@@ -444,7 +1018,7 @@
                 class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-ax-black hover:text-white text-ax-black border border-ax-border hover:border-ax-black font-semibold text-xs px-3 py-2 rounded transition-colors"
               >
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                เปิดดูในหน้านี้
+                พรีวิวในหน้านี้
               </button>
               <button
                 type="button"
@@ -470,35 +1044,80 @@
     </section>
 
     <!-- ===================================================================
-         SECTION 02: SAFETY BOOK REFERENCE STANDARDS (INTERACTIVE TABS)
+         SECTION 04: INSTRUMENT CALIBRATION STATUS
     ==================================================================== -->
-    <section id="standards">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b-2 border-ax-black mb-8">
+    <section id="calibration" class="scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b-2 border-ax-black mb-6">
         <div>
           <span class="font-mono text-xs font-semibold uppercase tracking-widest text-ax-textMuted block mb-1">
-            02 / Statutory Standards Reference
+            04 / Instrument Calibration Control
           </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ax-black">
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-ax-black flex items-center gap-2">
+            สถานะการสอบเทียบเครื่องมือตรวจวัด (OHS Equipment Verification)
+          </h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <p class="text-xs text-ax-textSecondary max-w-xs md:text-right">
+            รับรองความถูกต้องของผลตรวจวัดตามรอบสอบเทียบประจำปี
+          </p>
+          <button
+            type="button"
+            onclick="openAdminAuthModal()"
+            class="bg-white hover:bg-ax-surfaceAlt text-ax-black border border-ax-border font-bold text-xs px-3 py-1.5 rounded transition-colors shadow-xs shrink-0 inline-flex items-center gap-1"
+          >
+            <svg class="w-3.5 h-3.5 text-ax-yellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+            แก้ไขข้อมูลสอบเทียบ
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-ax-border rounded-lg shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-ax-black text-white font-mono text-xs uppercase">
+              <tr>
+                <th class="px-4 py-3">รหัสเครื่องมือ</th>
+                <th class="px-4 py-3">ประเภทเครื่องมือ</th>
+                <th class="px-4 py-3">เลขใบรับรอง (Cal. Cert)</th>
+                <th class="px-4 py-3">สอบเทียบล่าสุด</th>
+                <th class="px-4 py-3">ครบกำหนดถัดไป</th>
+                <th class="px-4 py-3 text-right">สถานะ</th>
+              </tr>
+            </thead>
+            <tbody id="calibration-table-body" class="divide-y divide-ax-border text-xs sm:text-sm">
+              <!-- Dynamically populated from calibration data -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 05: STATUTORY STANDARDS REFERENCE
+    ==================================================================== -->
+    <section id="standards" class="scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b-2 border-ax-black mb-6">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-ax-textMuted block mb-1">
+            05 / Statutory Standards Reference
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-ax-black">
             ตารางเทียบค่ามาตรฐานตามกฎหมายความปลอดภัยฯ
           </h2>
         </div>
-        <p class="text-sm text-ax-textSecondary max-w-md md:text-right">
-          สรุปเกณฑ์อ้างอิงสำหรับ จป.วิชาชีพ ตามกฎกระทรวงกำหนดมาตรฐานในการบริหาร จัดการ และดำเนินการด้านความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงานเกี่ยวกับความร้อน แสงสว่าง และเสียง พ.ศ. 2559
+        <p class="text-xs text-ax-textSecondary max-w-md md:text-right">
+          อ้างอิงกฎกระทรวงกำหนดมาตรฐานในการบริหาร จัดการ และดำเนินการด้านความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงานเกี่ยวกับความร้อน แสงสว่าง และเสียง พ.ศ. 2559
         </p>
       </div>
 
-      <!-- Blueprint Style Split Container -->
-      <div class="bg-white border border-ax-border rounded shadow-sm grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
-        <!-- Sidebar Tabs (Graphite Black) -->
-        <aside class="lg:col-span-3 bg-ax-black text-white p-5 flex flex-row lg:flex-col gap-2 overflow-x-auto">
-          <div class="hidden lg:block font-mono text-[11px] uppercase tracking-widest text-ax-yellow mb-3">
-            Standard Index
-          </div>
+      <div class="bg-white border border-ax-border rounded-lg shadow-sm grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+        <!-- Sidebar Tabs -->
+        <aside class="lg:col-span-3 bg-ax-black text-white p-4 flex flex-row lg:flex-col gap-2 overflow-x-auto">
           <button
             type="button"
             onclick="switchStandardTab('lux')"
             id="tab-lux"
-            class="std-tab flex items-center gap-3 px-3.5 py-2.5 text-sm font-semibold text-left rounded border-l-4 border-ax-yellow bg-ax-yellow/10 text-white whitespace-nowrap transition-colors"
+            class="std-tab flex items-center gap-3 px-3.5 py-2 text-sm font-semibold text-left rounded border-l-4 border-ax-yellow bg-ax-yellow/10 text-white whitespace-nowrap transition-colors"
           >
             <span class="font-mono text-xs text-ax-yellow">01</span>
             แสงสว่าง (Lux)
@@ -507,7 +1126,7 @@
             type="button"
             onclick="switchStandardTab('sound')"
             id="tab-sound"
-            class="std-tab flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium text-left rounded border-l-4 border-transparent text-gray-300 hover:bg-white/5 whitespace-nowrap transition-colors"
+            class="std-tab flex items-center gap-3 px-3.5 py-2 text-sm font-medium text-left rounded border-l-4 border-transparent text-gray-300 hover:bg-white/5 whitespace-nowrap transition-colors"
           >
             <span class="font-mono text-xs text-ax-yellow">02</span>
             ระดับเสียง (dB)
@@ -516,7 +1135,7 @@
             type="button"
             onclick="switchStandardTab('wbgt')"
             id="tab-wbgt"
-            class="std-tab flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium text-left rounded border-l-4 border-transparent text-gray-300 hover:bg-white/5 whitespace-nowrap transition-colors"
+            class="std-tab flex items-center gap-3 px-3.5 py-2 text-sm font-medium text-left rounded border-l-4 border-transparent text-gray-300 hover:bg-white/5 whitespace-nowrap transition-colors"
           >
             <span class="font-mono text-xs text-ax-yellow">03</span>
             ความร้อน (WBGT)
@@ -524,42 +1143,37 @@
         </aside>
 
         <!-- Tab Content Panels -->
-        <div class="lg:col-span-9 p-6 sm:p-8">
+        <div class="lg:col-span-9 p-5 sm:p-7">
           <!-- Panel 1: LUX -->
-          <div id="panel-lux" class="std-panel space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-mono text-xs font-bold bg-ax-black text-ax-yellow px-2.5 py-1 rounded">
-                STANDARD 01 · ILLUMINATION
-              </span>
-              <a href="https://thirut2429.github.io/Lux-Monitoring/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-ax-black underline decoration-ax-yellow decoration-2 underline-offset-4 hover:text-ax-textSecondary">
-                ไปที่ระบบ Lux-Monitoring →
-              </a>
+          <div id="panel-lux" class="std-panel space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold bg-ax-black text-ax-yellow px-2 py-0.5 rounded">เกณฑ์ความเข้มแสงสว่างโรงพยาบาลและสำนักงาน</span>
+              <a href="https://thirut2429.github.io/Lux-Monitoring/" target="_blank" class="text-xs font-bold text-ax-black underline decoration-ax-yellow">ไปดูตารางเทียบเกณฑ์ในระบบแสง →</a>
             </div>
-            <h3 class="text-xl font-extrabold text-ax-black">เกณฑ์ความเข้มของแสงสว่างขั้นต่ำ (ตัวอย่างพื้นที่ทั่วไป)</h3>
             <div class="overflow-x-auto border border-ax-border rounded">
-              <table class="w-full text-sm text-left">
-                <thead class="bg-ax-bg border-b border-ax-border font-mono text-xs uppercase text-ax-textMuted">
+              <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="bg-ax-bg border-b border-ax-border font-mono text-[11px] uppercase text-ax-textMuted">
                   <tr>
-                    <th class="px-4 py-3">ลักษณะพื้นที่ / งาน</th>
-                    <th class="px-4 py-3 text-right">ค่ามาตรฐานขั้นต่ำ</th>
+                    <th class="px-3.5 py-2.5">พื้นที่และลักษณะงาน</th>
+                    <th class="px-3.5 py-2.5 text-right">เกณฑ์มาตรฐานขั้นต่ำ</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-ax-border">
                   <tr>
-                    <td class="px-4 py-3 text-ax-textPrimary">ทางเดิน ห้องเก็บของ พื้นที่ขนถ่ายทั่วไป</td>
-                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-black">≥ 50 – 100 Lux</td>
+                    <td class="px-3.5 py-2.5">ทางเดิน โถงพักคอย บันไดหนีไฟ ห้องเก็บของ</td>
+                    <td class="px-3.5 py-2.5 text-right font-mono font-bold text-ax-black">≥ 50 – 100 Lux</td>
                   </tr>
                   <tr>
-                    <td class="px-4 py-3 text-ax-textPrimary">งานประกอบชิ้นส่วนทั่วไป / พื้นที่การผลิตมาตรฐาน</td>
-                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-black">≥ 200 – 300 Lux</td>
+                    <td class="px-3.5 py-2.5">ห้องตรวจทั่วไป เคาน์เตอร์พยาบาล หอผู้ป่วย (General)</td>
+                    <td class="px-3.5 py-2.5 text-right font-mono font-bold text-ax-black">≥ 300 Lux</td>
                   </tr>
                   <tr>
-                    <td class="px-4 py-3 text-ax-textPrimary">สำนักงาน งานเขียนแบบ อ่านเอกสาร คอมพิวเตอร์</td>
-                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-black">≥ 300 – 500 Lux</td>
+                    <td class="px-3.5 py-2.5">ห้องจ่ายยา ห้องปฏิบัติการเทคนิคการแพทย์ งานคีย์ข้อมูล</td>
+                    <td class="px-3.5 py-2.5 text-right font-mono font-bold text-ax-black">≥ 400 – 500 Lux</td>
                   </tr>
                   <tr>
-                    <td class="px-4 py-3 text-ax-textPrimary">งานตรวจสอบคุณภาพละเอียดสูง / ชิ้นส่วนขนาดเล็กมาก</td>
-                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-black">≥ 1,000 – 2,000 Lux</td>
+                    <td class="px-3.5 py-2.5">ห้องผ่าตัด (เตียงผ่าตัด / Task Light เฉพาะจุด)</td>
+                    <td class="px-3.5 py-2.5 text-right font-mono font-bold text-ax-black">≥ 1,000 – 2,000+ Lux</td>
                   </tr>
                 </tbody>
               </table>
@@ -567,36 +1181,31 @@
           </div>
 
           <!-- Panel 2: SOUND -->
-          <div id="panel-sound" class="std-panel hidden space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-mono text-xs font-bold bg-ax-black text-ax-yellow px-2.5 py-1 rounded">
-                STANDARD 02 · NOISE EXPOSURE
-              </span>
-              <a href="https://thirut2429.github.io/Sound-Monitoring/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-ax-black underline decoration-ax-yellow decoration-2 underline-offset-4 hover:text-ax-textSecondary">
-                ไปที่ระบบ Sound-Monitoring →
-              </a>
+          <div id="panel-sound" class="std-panel hidden space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold bg-ax-black text-ax-yellow px-2 py-0.5 rounded">เกณฑ์ระดับเสียงสะสมและการได้ยิน</span>
+              <a href="https://thirut2429.github.io/Sound-Monitoring/" target="_blank" class="text-xs font-bold text-ax-black underline decoration-ax-yellow">ไปดูตารางคำนวณ TWA ในระบบเสียง →</a>
             </div>
-            <h3 class="text-xl font-extrabold text-ax-black">มาตรฐานระดับเสียงที่ยอมให้ลูกจ้างได้รับ</h3>
             <div class="overflow-x-auto border border-ax-border rounded">
-              <table class="w-full text-sm text-left">
-                <thead class="bg-ax-bg border-b border-ax-border font-mono text-xs uppercase text-ax-textMuted">
+              <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="bg-ax-bg border-b border-ax-border font-mono text-[11px] uppercase text-ax-textMuted">
                   <tr>
-                    <th class="px-4 py-3">เกณฑ์การประเมิน</th>
-                    <th class="px-4 py-3 text-right">ค่ามาตรฐาน (dB)</th>
+                    <th class="px-3.5 py-2.5">เงื่อนไข / สภาพงาน</th>
+                    <th class="px-3.5 py-2.5 text-right">เกณฑ์กำหนดตามกฎหมาย</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-ax-border">
                   <tr>
-                    <td class="px-4 py-3 text-ax-textPrimary">ระดับเสียงเฉลี่ยตลอดระยะเวลาทำงาน 8 ชั่วโมง (TWA)</td>
-                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-black">≤ 85 dB(A)</td>
+                    <td class="px-3.5 py-2.5">ระดับเสียงเฉลี่ยตลอดระยะเวลาทำงาน 8 ชั่วโมง (TWA)</td>
+                    <td class="px-3.5 py-2.5 text-right font-mono font-bold text-ax-black">≤ 85 dB(A)</td>
                   </tr>
                   <tr>
-                    <td class="px-4 py-3 text-ax-textPrimary">ระดับเสียงที่ต้องจัดทำโครงการอนุรักษ์การได้ยิน (Action Level)</td>
-                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-danger">≥ 85 dB(A)</td>
+                    <td class="px-3.5 py-2.5">พื้นที่ต้องจัดทำโครงการอนุรักษ์การได้ยิน (HCP)</td>
+                    <td class="px-3.5 py-2.5 text-right font-mono font-bold text-ax-danger">ตั้งแต่ 85 dB(A) ขึ้นไป</td>
                   </tr>
                   <tr>
-                    <td class="px-4 py-3 text-ax-textPrimary">ระดับเสียงสูงสุดที่ห้ามลูกจ้างได้รับโดยไม่ป้องกัน (Peak)</td>
-                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-danger">≤ 140 dB(C)</td>
+                    <td class="px-3.5 py-2.5">ระดับเสียงสูงสุดที่ห้ามลูกจ้างได้รับ (Peak)</td>
+                    <td class="px-3.5 py-2.5 text-right font-mono font-bold text-ax-danger">≤ 140 dB(C)</td>
                   </tr>
                 </tbody>
               </table>
@@ -604,36 +1213,31 @@
           </div>
 
           <!-- Panel 3: WBGT -->
-          <div id="panel-wbgt" class="std-panel hidden space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-mono text-xs font-bold bg-ax-black text-ax-yellow px-2.5 py-1 rounded">
-                STANDARD 03 · THERMAL STRESS
-              </span>
-              <a href="https://thirut2429.github.io/WBGT/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-ax-black underline decoration-ax-yellow decoration-2 underline-offset-4 hover:text-ax-textSecondary">
-                ไปที่ระบบ WBGT →
-              </a>
+          <div id="panel-wbgt" class="std-panel hidden space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold bg-ax-black text-ax-yellow px-2 py-0.5 rounded">เกณฑ์ความร้อน WBGT ตามภาระงาน</span>
+              <a href="https://thirut2429.github.io/WBGT/" target="_blank" class="text-xs font-bold text-ax-black underline decoration-ax-yellow">ไปดูตารางภาระงานในระบบความร้อน →</a>
             </div>
-            <h3 class="text-xl font-extrabold text-ax-black">ค่ามาตรฐานระดับความร้อน (WBGT) ตามลักษณะงาน</h3>
             <div class="overflow-x-auto border border-ax-border rounded">
-              <table class="w-full text-sm text-left">
-                <thead class="bg-ax-bg border-b border-ax-border font-mono text-xs uppercase text-ax-textMuted">
+              <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="bg-ax-bg border-b border-ax-border font-mono text-[11px] uppercase text-ax-textMuted">
                   <tr>
-                    <th class="px-4 py-3">ลักษณะงาน (Workload)</th>
-                    <th class="px-4 py-3 text-right">ค่า WBGT เฉลี่ย 2 ชม. สูงสุด</th>
+                    <th class="px-3.5 py-2.5">ลักษณะงาน (Workload Category)</th>
+                    <th class="px-3.5 py-2.5 text-right">ค่า WBGT เฉลี่ยสูงสุด</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-ax-border">
                   <tr>
-                    <td class="px-4 py-3 text-ax-textPrimary">งานเบา (Light Work) — นั่งหรือยืนควบคุมเครื่องจักรเบา</td>
-                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-success">≤ 34.0 °C</td>
+                    <td class="px-3.5 py-2.5">งานเบา (Light Work) เช่น นั่งหรือยืนทำงานเอกสาร งานควบคุมแผงไฟ</td>
+                    <td class="px-3.5 py-2.5 text-right font-mono font-bold text-ax-success">≤ 34.0 °C</td>
                   </tr>
                   <tr>
-                    <td class="px-4 py-3 text-ax-textPrimary">งานปานกลาง (Moderate Work) — เดินยกของ ประกอบชิ้นงานต่อเนื่อง</td>
-                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-black">≤ 32.0 °C</td>
+                    <td class="px-3.5 py-2.5">งานปานกลาง (Moderate Work) เช่น งานเวชระเบียนเดินยกแฟ้ม ซักฟอก ซ่อมบำรุง</td>
+                    <td class="px-3.5 py-2.5 text-right font-mono font-bold text-ax-black">≤ 32.0 °C</td>
                   </tr>
                   <tr>
-                    <td class="px-4 py-3 text-ax-textPrimary">งานหนัก (Heavy Work) — ยกของหนัก ขุด ตัก งานใช้แรงมาก</td>
-                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-danger">≤ 30.0 °C</td>
+                    <td class="px-3.5 py-2.5">งานหนัก (Heavy Work) เช่น งานขนถ่ายขยะติดเชื้อ งานยกของหนักต่อเนื่อง</td>
+                    <td class="px-3.5 py-2.5 text-right font-mono font-bold text-ax-danger">≤ 30.0 °C</td>
                   </tr>
                 </tbody>
               </table>
@@ -644,27 +1248,27 @@
     </section>
 
     <!-- ===================================================================
-         SECTION 03: OPERATIONAL GUIDELINES (CALLOUTS)
+         SECTION 06: COMPLIANCE CALLOUTS
     ==================================================================== -->
     <section id="guidelines">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-white border border-ax-border border-l-4 border-l-ax-yellow rounded p-6">
-          <h3 class="font-bold text-base text-ax-black mb-2 flex items-center gap-2">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white border border-ax-border border-l-4 border-l-ax-yellow rounded-lg p-5">
+          <h3 class="font-bold text-sm sm:text-base text-ax-black mb-1.5 flex items-center gap-2">
             <span class="w-5 h-5 rounded bg-ax-yellow text-ax-black font-mono text-xs font-extrabold inline-flex items-center justify-center">!</span>
-            บทบาทการเฝ้าระวังและรายงานผลของ จป.วิชาชีพ
+            บทบาทการเฝ้าระวังของ จป.วิชาชีพ ในโรงพยาบาล
           </h3>
-          <p class="text-sm text-ax-textSecondary leading-relaxed">
-            ดำเนินการตรวจวัดสภาวะแวดล้อมอย่างน้อยปีละ 1 ครั้ง หรือเมื่อมีการเปลี่ยนแปลงกระบวนการผลิต/เครื่องจักร พร้อมจัดทำรายงานผลการตรวจวัดเสนอต่อนายจ้างและคณะกรรมการความปลอดภัยฯ (คปอ.) เพื่อทบทวนมาตรการป้องกันอย่างต่อเนื่อง
+          <p class="text-xs sm:text-sm text-ax-textSecondary leading-relaxed">
+            ติดตามแผนตรวจวัดประจำปีร่วมกับกลุ่มงานอาชีวเวชกรรม นำข้อมูลจากทั้ง 3 ระบบย่อยสรุปรายงานเสนอต่อคณะกรรมการ คปอ. โรงพยาบาลกลาง เพื่อสนับสนุนการปรับปรุงสิ่งแวดล้อมให้ปลอดภัยต่อทั้งบุคลากรทางการแพทย์และผู้รับบริการ
           </p>
         </div>
 
-        <div class="bg-ax-dangerBg border border-red-200 border-l-4 border-l-ax-danger rounded p-6">
-          <h3 class="font-bold text-base text-ax-danger mb-2 flex items-center gap-2">
+        <div class="bg-ax-dangerBg border border-red-200 border-l-4 border-l-ax-danger rounded-lg p-5">
+          <h3 class="font-bold text-sm sm:text-base text-ax-danger mb-1.5 flex items-center gap-2">
             <span class="w-5 h-5 rounded bg-ax-danger text-white font-mono text-xs font-extrabold inline-flex items-center justify-center">⚠</span>
-            มาตรการดำเนินการเมื่อพบค่าเกินมาตรฐาน (Hierarchy of Controls)
+            แนวทางปฏิบัติเมื่อพบจุดตรวจวัดเกินค่ามาตรฐาน
           </h3>
-          <p class="text-sm text-ax-textSecondary leading-relaxed">
-            เร่งเสนอแนะแนวทางปรับปรุงแก้ไขตามลำดับชั้นการควบคุมความเสี่ยง โดยเน้นการปรับปรุงทางวิศวกรรม (Engineering Controls) ควบคู่กับการบริหารจัดการเวลาทำงาน ติดตั้งป้ายเตือนเขตอันตราย และจัดหาอุปกรณ์ PPE ที่เหมาะสมให้ผู้ปฏิบัติงานสวมใส่ทันที
+          <p class="text-xs sm:text-sm text-ax-textSecondary leading-relaxed">
+            แจ้งหัวหน้าหน่วยงานทันที พร้อมออกข้อเสนอแนะตามลำดับการควบคุมความเสี่ยง (Hierarchy of Controls) เช่น เพิ่มโคมไฟเฉพาะจุด ตรวจซ่อมเครื่องจักรลดเสียง หรือจัดจุดพักและน้ำดื่มในพื้นที่ที่มีภาระความร้อนสูง
           </p>
         </div>
       </div>
@@ -672,31 +1276,348 @@
   </main>
 
   <!-- =====================================================================
-       FOOTER
+       MOBILE BOTTOM APP BAR (STICKY FOR MOBILE TOUCH)
   ====================================================================== -->
-  <footer class="bg-ax-black text-gray-400 border-t-4 border-ax-yellow mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-      <div class="flex items-center gap-3">
-        <div class="w-7 h-7 rounded bg-white p-0.5 flex items-center justify-center overflow-hidden shrink-0">
-          <img
-            src="https://drive.google.com/thumbnail?id=11dylCDhtUDKKZsWAmB88QuKrIRVO-rJi&sz=w128"
-            alt="โลโก้ จป.วิชาชีพ"
-            class="w-full h-full object-contain"
-            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='https://lh3.googleusercontent.com/d/11dylCDhtUDKKZsWAmB88QuKrIRVO-rJi';}else{this.style.display='none';this.nextElementSibling.classList.remove('hidden');}"
-          />
-          <span class="hidden w-full h-full bg-ax-yellow text-ax-black font-extrabold flex items-center justify-center text-[10px]">จป.</span>
+  <div class="lg:hidden sticky bottom-0 z-40 bg-ax-black text-white border-t-2 border-ax-yellow shadow-lg px-2 py-2">
+    <div class="grid grid-cols-4 gap-1 text-center font-medium text-[11px]">
+      <a href="#overview" class="flex flex-col items-center py-1 text-gray-300 hover:text-ax-yellow">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        <span>หลอดความก้าวหน้า</span>
+      </a>
+      <a href="#floorplans" class="flex flex-col items-center py-1 text-gray-300 hover:text-ax-yellow">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+        <span>แปลน U–21</span>
+      </a>
+      <a href="#modules" class="flex flex-col items-center py-1 text-gray-300 hover:text-ax-yellow">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        <span>เครื่องมือ</span>
+      </a>
+      <button type="button" onclick="openAdminAuthModal()" class="flex flex-col items-center py-1 text-ax-yellow hover:text-white">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        <span>เข้าสู่ระบบ</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ADMIN AUTHENTICATION MODAL (PIN CODE PROTECTED)
+  ====================================================================== -->
+  <div id="admin-auth-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white w-full max-w-sm rounded-lg border border-ax-border shadow-2xl overflow-hidden flex flex-col">
+      <div class="bg-ax-black text-white px-5 py-3.5 border-b-2 border-ax-yellow flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs font-bold bg-ax-yellow text-ax-black px-2 py-0.5 rounded">SECURITY</span>
+          <h3 class="font-bold text-sm sm:text-base">เข้าสู่ระบบยืนยันสิทธิ์</h3>
         </div>
-        <span class="text-gray-200 font-semibold">ศูนย์ปฏิบัติการตรวจวัดสภาวะแวดล้อม · จป.วิชาชีพ</span>
-        <span class="hidden sm:inline text-gray-600">|</span>
-        <span class="hidden sm:inline">Industrial Hygiene &amp; Safety</span>
+        <button type="button" onclick="closeAdminAuthModal()" class="text-gray-400 hover:text-white font-bold text-sm">✕</button>
       </div>
-      <div class="font-mono text-[11px] text-gray-400 flex flex-wrap justify-center gap-4">
-        <a href="https://thirut2429.github.io/Lux-Monitoring/" target="_blank" rel="noopener noreferrer" class="hover:text-ax-yellow">LUX</a>
-        <a href="https://thirut2429.github.io/Sound-Monitoring/" target="_blank" rel="noopener noreferrer" class="hover:text-ax-yellow">SOUND</a>
-        <a href="https://thirut2429.github.io/WBGT/" target="_blank" rel="noopener noreferrer" class="hover:text-ax-yellow">WBGT</a>
+
+      <form id="admin-auth-form" onsubmit="handleAdminAuth(event)" class="p-5 space-y-4">
+        <p class="text-xs text-ax-textSecondary leading-relaxed">
+          ส่วนนี้สงวนสิทธิ์เฉพาะ จป.วิชาชีพ หรือผู้ดูแลระบบ เพื่อปรับปรุงยอดสรุปผลการตรวจวัดและมาร์กจุด กรุณาระบุรหัสผ่านยืนยันตัวตน
+        </p>
+
+        <div>
+          <label for="admin-pin" class="block font-bold text-xs text-ax-black mb-1">รหัสผ่านยืนยันตัวตน (Passcode):</label>
+          <input
+            id="admin-pin"
+            type="password"
+            maxlength="10"
+            autocomplete="current-password"
+            placeholder="••••"
+            class="w-full bg-ax-bg border border-ax-border rounded px-3 py-2 text-center font-mono text-lg tracking-widest text-ax-black focus:outline-none focus:border-ax-black"
+            required
+          />
+          <span id="admin-auth-error" class="hidden text-xs text-ax-danger font-semibold mt-1 block">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</span>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button
+            type="button"
+            onclick="closeAdminAuthModal()"
+            class="bg-white hover:bg-ax-surfaceAlt text-ax-textSecondary border border-ax-border font-semibold text-xs px-3 py-1.5 rounded"
+          >
+            ยกเลิก
+          </button>
+          <button
+            type="submit"
+            class="bg-ax-yellow hover:bg-ax-yellowHover text-ax-black font-bold text-xs px-4 py-1.5 rounded transition-colors"
+          >
+            ยืนยันรหัส
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SYNC STATS, FISCAL YEAR & CALIBRATION MODAL (ADMIN ONLY)
+  ====================================================================== -->
+  <div id="sync-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white w-full max-w-2xl rounded-xl border border-ax-border shadow-2xl overflow-hidden flex flex-col">
+      <div class="bg-ax-black text-white px-5 py-3.5 border-b-2 border-ax-yellow flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs font-bold bg-ax-yellow text-ax-black px-2 py-0.5 rounded">CONTROL PANEL</span>
+          <h3 class="font-bold text-sm sm:text-base">ตั้งค่าปีงบประมาณ, สถิติตรวจวัด &amp; สถานะสอบเทียบ</h3>
+        </div>
+        <button type="button" onclick="closeSyncModal()" class="text-gray-400 hover:text-white font-bold text-sm">✕</button>
+      </div>
+
+      <div class="p-5 text-xs text-ax-textSecondary space-y-4 max-h-[75vh] overflow-y-auto">
+        <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 p-2.5 rounded-lg flex items-center justify-between">
+          <span class="font-semibold">สถานะ: ยืนยันสิทธิ์เรียบร้อยแล้ว</span>
+          <button type="button" onclick="logoutAdmin()" class="text-ax-danger hover:underline text-[11px] font-bold">ออกจากระบบ</button>
+        </div>
+
+        <!-- Fiscal Year Setting Box -->
+        <div class="bg-ax-bg border border-ax-border rounded-lg p-3.5 space-y-2">
+          <label class="block font-bold text-xs text-ax-black">รอบปีงบประมาณที่ดำเนินงาน (Fiscal Year Display):</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <span class="text-[10px] text-ax-textMuted block mb-0.5">เลือกปีงบประมาณหลัก</span>
+              <select id="select-fiscal-year-preset" onchange="applyFiscalPreset(this.value)" class="w-full bg-white border border-ax-border rounded p-1.5 font-mono text-xs text-ax-black">
+                <option value="ปีงบประมาณ 2569 - 2570">ปีงบประมาณ 2569 - 2570 (ค่าเริ่มต้น)</option>
+                <option value="ปีงบประมาณ 2570">ปีงบประมาณ 2570 (รอบปัจจุบัน)</option>
+                <option value="ปีงบประมาณ 2569">ปีงบประมาณ 2569</option>
+                <option value="custom">กำหนดข้อความเอง...</option>
+              </select>
+            </div>
+            <div>
+              <span class="text-[10px] text-ax-textMuted block mb-0.5">ข้อความแสดงบนการ์ดและหัวเรื่อง</span>
+              <input id="input-fiscal-year-text" type="text" class="w-full bg-white border border-ax-border rounded p-1.5 font-mono text-xs text-ax-black" placeholder="เช่น ปีงบประมาณ 2570" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Lux Group -->
+        <div class="border border-ax-border border-l-4 border-l-ax-yellow rounded-lg p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-ax-black">1. ระบบตรวจวัดแสง (Lux-Monitoring)</span>
+            <span class="font-mono text-[11px] text-ax-textMuted">หน่วยงาน</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] text-ax-textMuted mb-0.5 font-semibold">แผนทั้งหมด</label>
+              <input id="input-lux-total" type="number" class="w-full bg-ax-bg border border-ax-border rounded p-1.5 font-mono text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-emerald-700 mb-0.5 font-semibold">เสร็จสิ้นแล้ว</label>
+              <input id="input-lux-done" type="number" class="w-full bg-ax-bg border border-ax-border rounded p-1.5 font-mono text-xs font-bold text-emerald-700" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-amber-700 mb-0.5 font-semibold">รอดำเนินการ</label>
+              <input id="input-lux-pending" type="number" class="w-full bg-ax-bg border border-ax-border rounded p-1.5 font-mono text-xs font-bold text-amber-700" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Sound Group -->
+        <div class="border border-ax-border border-l-4 border-l-ax-black rounded-lg p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-ax-black">2. ระบบเสียงดัง &amp; HCP (Sound-Monitoring)</span>
+            <span class="font-mono text-[11px] text-ax-textMuted">รายการ</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] text-ax-textMuted mb-0.5 font-semibold">แผนทั้งหมด</label>
+              <input id="input-sound-total" type="number" class="w-full bg-ax-bg border border-ax-border rounded p-1.5 font-mono text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-emerald-700 mb-0.5 font-semibold">เสร็จสิ้นแล้ว</label>
+              <input id="input-sound-done" type="number" class="w-full bg-ax-bg border border-ax-border rounded p-1.5 font-mono text-xs font-bold text-emerald-700" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-amber-700 mb-0.5 font-semibold">รอนัด/เลื่อน</label>
+              <input id="input-sound-pending" type="number" class="w-full bg-ax-bg border border-ax-border rounded p-1.5 font-mono text-xs font-bold text-amber-700" />
+            </div>
+          </div>
+        </div>
+
+        <!-- WBGT Group -->
+        <div class="border border-ax-border border-l-4 border-l-ax-danger rounded-lg p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-ax-black">3. ระบบตรวจวัดความร้อน (WBGT)</span>
+            <span class="font-mono text-[11px] text-ax-textMuted">หน่วยงาน</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] text-ax-textMuted mb-0.5 font-semibold">แผนทั้งหมด</label>
+              <input id="input-wbgt-total" type="number" class="w-full bg-ax-bg border border-ax-border rounded p-1.5 font-mono text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-emerald-700 mb-0.5 font-semibold">เสร็จสิ้นแล้ว</label>
+              <input id="input-wbgt-done" type="number" class="w-full bg-ax-bg border border-ax-border rounded p-1.5 font-mono text-xs font-bold text-emerald-700" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-amber-700 mb-0.5 font-semibold">รอนัดตรวจ</label>
+              <input id="input-wbgt-pending" type="number" class="w-full bg-ax-bg border border-ax-border rounded p-1.5 font-mono text-xs font-bold text-amber-700" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Editable Calibration Instruments Section -->
+        <div class="border border-ax-border border-l-4 border-l-ax-info rounded-lg p-3 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-ax-black">4. จัดการสถานะการสอบเทียบเครื่องมือ (Calibration Master)</span>
+            <span class="font-mono text-[10px] text-ax-info font-bold">3 เครื่องมือหลัก</span>
+          </div>
+          
+          <div id="admin-cal-instruments-container" class="space-y-3">
+            <!-- Dynamically populated calibration edit forms -->
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-ax-bg border-t border-ax-border flex flex-wrap items-center justify-between gap-2">
+        <button
+          type="button"
+          onclick="resetToDefaultScreenStats()"
+          class="text-xs text-ax-textMuted hover:text-ax-black underline"
+        >
+          คืนค่าเริ่มต้นจากระบบจริง
+        </button>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="closeSyncModal()"
+            class="bg-white hover:bg-ax-surfaceAlt text-ax-textSecondary border border-ax-border font-semibold text-xs px-3 py-1.5 rounded"
+          >
+            ยกเลิก
+          </button>
+          <button
+            type="button"
+            onclick="saveSyncedStats()"
+            class="bg-ax-yellow hover:bg-ax-yellowHover text-ax-black font-extrabold text-xs px-4 py-1.5 rounded shadow-sm"
+          >
+            บันทึกการเปลี่ยนแปลงทั้งหมด
+          </button>
+        </div>
       </div>
     </div>
-  </footer>
+  </div>
+
+  <!-- =====================================================================
+       SAMPLING METHOD & PATTERN GUIDE MODAL (ภาพ 3.15 & 3.16)
+  ====================================================================== -->
+  <div id="sampling-guide-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+    <div class="bg-white w-full max-w-4xl max-h-[90vh] rounded-xl border border-ax-border shadow-2xl overflow-hidden flex flex-col">
+      <div class="bg-ax-black text-white px-5 py-3.5 border-b-2 border-ax-yellow flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs font-bold bg-ax-yellow text-ax-black px-2 py-0.5 rounded">OHS LIGHTING STANDARDS</span>
+          <h3 class="font-bold text-sm sm:text-base">คู่มือ 6 รูปแบบการกำหนดจุดตรวจวัดความเข้มแสงสว่าง (สมการ 3.13 – 3.18)</h3>
+        </div>
+        <button type="button" onclick="closeSamplingGuideModal()" class="text-gray-400 hover:text-white font-bold text-sm">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 text-xs sm:text-sm text-ax-textSecondary">
+        <!-- 1.2.1 -->
+        <div class="border border-ax-border rounded-lg p-3.5 bg-ax-bg/50">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="font-bold text-ax-black text-xs sm:text-sm text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded">
+              รูปแบบที่ 1.2.1 (สมการ 3.13): มีระยะห่างระหว่างโคมเท่ากัน มากกว่า 2 แถว
+            </span>
+            <span class="font-mono text-[11px] text-gray-500">ภาพที่ 3.15</span>
+          </div>
+          <p class="mb-2 leading-relaxed text-xs">
+            จุดตรวจ: <strong>P</strong> (มุมห้อง), <strong>Q</strong> (ระหว่างโคมบน-ล่าง), <strong>R</strong> (ระหว่างโคมกลางห้อง), <strong>T</strong> (ระหว่างโคมซ้าย-ขวา)
+          </p>
+          <div class="bg-white border border-ax-border rounded p-2 text-center font-mono font-bold text-ax-black text-xs">
+            แสงเฉลี่ย = [ R(N - 1)(M - 1) + Q(N - 1) + T(M - 1) + P ] / (NM)
+          </div>
+        </div>
+
+        <!-- 1.2.2 -->
+        <div class="border border-ax-border rounded-lg p-3.5 bg-ax-bg/50">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="font-bold text-ax-black text-xs sm:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+              รูปแบบที่ 1.2.2 (สมการ 3.14): ติดไฟดวงเดียวกลางห้อง (4 จตุภาค)
+            </span>
+            <span class="font-mono text-[11px] text-gray-500">ภาพที่ 3.16</span>
+          </div>
+          <p class="mb-2 leading-relaxed text-xs">
+            จุดตรวจ: แบ่ง 4 Quadrant รอบโคมไฟกลางห้อง ได้จุด <strong>p-1, p-2, p-3, p-4</strong>
+          </p>
+          <div class="bg-white border border-ax-border rounded p-2 text-center font-mono font-bold text-ax-black text-xs">
+            แสงเฉลี่ย = [ p1 + p2 + p3 + p4 ] / 4
+          </div>
+        </div>
+
+        <!-- 1.2.3 -->
+        <div class="border border-ax-border rounded-lg p-3.5 bg-ax-bg/50">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="font-bold text-ax-black text-xs sm:text-sm text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
+              รูปแบบที่ 1.2.3 (สมการ 3.15): ติดไฟแถวเดียวกลางห้อง
+            </span>
+            <span class="font-mono text-[11px] text-gray-500">ภาพที่ 3.17</span>
+          </div>
+          <p class="mb-2 leading-relaxed text-xs">
+            จุดตรวจ: <strong>P</strong> (หัว-ท้ายแถว p1, p2), <strong>Q</strong> (ระหว่างโคมไฟด้านบนและล่าง q1 ถึง q8)
+          </p>
+          <div class="bg-white border border-ax-border rounded p-2 text-center font-mono font-bold text-ax-black text-xs">
+            แสงเฉลี่ย = [ Q(N - 1) + P ] / N
+          </div>
+        </div>
+
+        <!-- 1.2.4 -->
+        <div class="border border-ax-border rounded-lg p-3.5 bg-ax-bg/50">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="font-bold text-ax-black text-xs sm:text-sm text-purple-800 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded">
+              รูปแบบที่ 1.2.4 (สมการ 3.16): ติดโคมไฟติดต่อกันมากกว่าสองแถวในแนวระนาบ
+            </span>
+            <span class="font-mono text-[11px] text-gray-500">ภาพที่ 3.18</span>
+          </div>
+          <p class="mb-2 leading-relaxed text-xs">
+            จุดตรวจ: <strong>P</strong> (มุมห้อง p1, p2), <strong>Q</strong> (ริมบน-ล่าง q1, q2), <strong>T</strong> (ริมซ้าย-ขวา t1-t4), <strong>R</strong> (กึ่งกลางห้อง r1-r4)
+          </p>
+          <div class="bg-white border border-ax-border rounded p-2 text-center font-mono font-bold text-ax-black text-xs">
+            แสงเฉลี่ย = [ RN(M - 1) + QN + T(M - 1) + P ] / [ M(N + 1) ]
+          </div>
+        </div>
+
+        <!-- 1.2.5 -->
+        <div class="border border-ax-border rounded-lg p-3.5 bg-ax-bg/50">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="font-bold text-ax-black text-xs sm:text-sm text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded">
+              รูปแบบที่ 1.2.5 (สมการ 3.17): ติดโคมไฟแบบแถวเดี่ยวต่อเนื่องกัน
+            </span>
+            <span class="font-mono text-[11px] text-gray-500">ภาพที่ 3.19</span>
+          </div>
+          <p class="mb-2 leading-relaxed text-xs">
+            จุดตรวจ: <strong>P</strong> (หัว-ท้ายแถว p1, p2), <strong>Q</strong> (ขนาบสองข้างแนวแถว q1 ถึง q6 ตามระยะ 1/4 L)
+          </p>
+          <div class="bg-white border border-ax-border rounded p-2 text-center font-mono font-bold text-ax-black text-xs">
+            แสงเฉลี่ย = [ QN + P ] / (N + 1)
+          </div>
+        </div>
+
+        <!-- 1.2.6 -->
+        <div class="border border-ax-border rounded-lg p-3.5 bg-ax-bg/50">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="font-bold text-ax-black text-xs sm:text-sm text-indigo-800 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded">
+              รูปแบบที่ 1.2.6 (สมการ 3.18): ติดโคมไฟกระจายบนเพดาน หรือมีเกล็ดบังแสงทั้งเพดาน
+            </span>
+            <span class="font-mono text-[11px] text-gray-500">ภาพที่ 3.20</span>
+          </div>
+          <p class="mb-2 leading-relaxed text-xs">
+            แบ่งขอบเขตห่างผนัง 1.2 ม. สุ่มจุดวัดขนาด 2 ม. ตัวแทนขอบห้อง (p, q, t) และส่วนกลางห้อง (r1-r4)
+          </p>
+          <div class="bg-white border border-ax-border rounded p-2 text-center font-mono font-bold text-ax-black text-xs">
+            แสงเฉลี่ย = [ R(L - 8)(W - 8) + 8Q(L - 8) + 8T(W - 8) + 64P ] / (WL)
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-ax-bg border-t border-ax-border flex justify-end">
+        <button
+          type="button"
+          onclick="closeSamplingGuideModal()"
+          class="bg-ax-black hover:bg-ax-charcoal text-white font-bold text-xs px-4 py-2 rounded"
+        >
+          เข้าใจแล้ว / ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- =====================================================================
        IN-PAGE PREVIEW MODAL (IFRAME WORKSPACE)
@@ -730,6 +1651,11 @@
         </div>
       </div>
 
+      <!-- Iframe Notice Bar -->
+      <div class="px-4 py-2 bg-ax-bg border-b border-ax-border text-[11px] text-ax-textSecondary flex items-center justify-between gap-2">
+        <span>คำแนะนำ: หากเปิดหน้านี้แล้วระบบย่อยไม่แสดงผล ให้กดปุ่ม "เปิดแท็บใหม่" ด้านบน</span>
+      </div>
+
       <!-- Iframe Container -->
       <div class="relative flex-1 bg-ax-bg">
         <iframe
@@ -759,7 +1685,23 @@
        APPLICATION JAVASCRIPT
   ====================================================================== -->
   <script>
-    // 1. Live Clock in Hero Metadata
+    // 0. Plan image status listeners
+    function onPlanLoaded() {
+      const loader = document.getElementById('plan-loading');
+      if (loader) loader.classList.add('hidden');
+    }
+
+    function onPlanError(img) {
+      const loader = document.getElementById('plan-loading');
+      if (loader) loader.classList.add('hidden');
+      const targetImg = img || document.getElementById('plan-image');
+      if (targetImg && !targetImg.dataset.triedFallback) {
+        targetImg.dataset.triedFallback = '1';
+        targetImg.src = 'https://placehold.co/1000x700/181A1B/FFD100?text=' + encodeURIComponent('แปลนผัง ' + (currentFloor || ''));
+      }
+    }
+
+    // 1. Live Clock
     function updateClock() {
       try {
         const now = new Date();
@@ -775,7 +1717,7 @@
         const el = document.getElementById('live-clock');
         if (el) el.textContent = formatted;
       } catch (err) {
-        console.error('Clock update error:', err);
+        console.error('Clock error:', err);
       }
     }
     updateClock();
@@ -797,7 +1739,7 @@
       }, 2400);
     }
 
-    // 3. Copy to Clipboard (iFrame-safe using execCommand)
+    // 3. Copy to Clipboard (iFrame-safe)
     function copyToClipboard(text, label) {
       try {
         const tempInput = document.createElement('textarea');
@@ -817,11 +1759,957 @@
         }
       } catch (err) {
         console.error('Copy error:', err);
-        showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกจากลิงก์โดยตรง');
+        showToast('ไม่สามารถคัดลอกได้');
       }
     }
 
-    // 4. Module Search Filter
+    // 4. Floor Plan Dictionary (ชั้น U ถึง ชั้น 21)
+    const FLOOR_PLANS = {
+      "ชั้น U": "https://lh3.googleusercontent.com/d/1WDEsru-Z9vBFvQiPZuGvimJDcUhmV4LM", 
+      "ชั้น 1": "https://lh3.googleusercontent.com/d/1004WkPpgVFB4n8tPI5EVxogN585omAda",
+      "ชั้น 2": "https://lh3.googleusercontent.com/d/164O_fyL9ka5novS-LD8l38LKcMEgS2CG",
+      "ชั้น 3": "https://lh3.googleusercontent.com/d/1rcAouw8unSNY1ty9R-_m2l4JUS6Ouh65",
+      "ชั้น 4": "https://lh3.googleusercontent.com/d/18BxuCnNMvQuJtQI2a5_yUr2zirDlNnAo",
+      "ชั้น 5": "https://lh3.googleusercontent.com/d/1vfm9eOb-MYXXKZGMbKF_l6YgS9nAt11i",
+      "ชั้น 6": "https://lh3.googleusercontent.com/d/1H4VMYBxHYcoYpyuVnRS3xLlzEEgFF9Xh",
+      "ชั้น 7": "https://lh3.googleusercontent.com/d/10msDUmHFBxzSe62-6wbacjpljJIYiB3p",
+      "ชั้น 8": "https://lh3.googleusercontent.com/d/1sqnF4CS-xz-AuR-xW8VFQoERUbokV4ph",
+      "ชั้น 9": "https://lh3.googleusercontent.com/d/1ov6h34p2vScaA_E4fR8nNqQJh2hHeI_h",
+      "ชั้น 10": "https://lh3.googleusercontent.com/d/1kaS-H6gz8Qj3_UxjM6IVI0l0xON4WiFQ",
+      "ชั้น 11": "https://lh3.googleusercontent.com/d/1KAuDnqamMVc5tcc_b7xSxXQW3V-Gd8d0",
+      "ชั้น 12": "https://lh3.googleusercontent.com/d/1Rrvdy0L5_cIdpIRCYjqA7MRJAbGJgwTk",
+      "ชั้น 13": "https://lh3.googleusercontent.com/d/1Sh6sNzQx4KuyQ_kwTI2b3ETW1jmBvBbf",
+      "ชั้น 14": "https://lh3.googleusercontent.com/d/1plEyjk_eLgsG58BI_CR4vMITw36E74JW",
+      "ชั้น 15": "https://lh3.googleusercontent.com/d/1W0dmp_Kt6zFhR_QGZdkwKZsQcB3L9FS-",
+      "ชั้น 16": "https://lh3.googleusercontent.com/d/1FRkwMLa2Xi1aTRKbcYnCso11sSjZMae3",
+      "ชั้น 17": "https://lh3.googleusercontent.com/d/1rneue3jKglQkYHKHZJqPa8kvIpgka5kL",
+      "ชั้น 18": "https://lh3.googleusercontent.com/d/1OZcse7z5_jzBnpJoshj8ztxu9OrqjqkH",
+      "ชั้น 19": "https://lh3.googleusercontent.com/d/1mUVB6DV0LbHVZVVtRW_1xs0seJUoNPYU",
+      "ชั้น 20": "https://lh3.googleusercontent.com/d/1PsU5E1jaKCKa4IWLeID2jmJ-2F4MMbpI",
+      "ชั้น 21": "https://lh3.googleusercontent.com/d/1ZhmR2aJJnvse_lv8byRVj2R3e5x8lF-e"
+    };
+
+    let currentFloor = "ชั้น 1";
+    let isPlanZoomed = false;
+    let isGridActive = false;
+    let isPinMode = false;
+    let planDisplayMode = "lux"; // 'lux', 'sound', 'wbgt'
+    let isDraggingPin = false;
+    let draggedPinId = null;
+
+    function getFloorPins() {
+      try {
+        const raw = localStorage.getItem('ohs_floor_pins_' + currentFloor);
+        return raw ? JSON.parse(raw) : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function setPlanDisplayMode(mode) {
+      planDisplayMode = mode;
+
+      // Update Top Buttons
+      const modes = ['lux', 'sound', 'wbgt'];
+      modes.forEach((m) => {
+        const btn = document.getElementById(`tab-mode-${m}`);
+        const legend = document.getElementById(`legend-${m}`);
+        const ctrl = document.getElementById(`${m}-controls-group`);
+
+        if (btn) {
+          if (m === mode) {
+            btn.classList.add('bg-ax-yellow', 'text-ax-black', 'font-bold');
+            btn.classList.remove('text-gray-300', 'font-medium');
+          } else {
+            btn.classList.remove('bg-ax-yellow', 'text-ax-black', 'font-bold');
+            btn.classList.add('text-gray-300', 'font-medium');
+          }
+        }
+        if (legend) legend.classList.toggle('hidden', m !== mode);
+        if (ctrl) ctrl.classList.toggle('hidden', m !== mode);
+      });
+
+      renderFloorPins();
+      showToast(`เปลี่ยนมุมมองเป็น: ${mode === 'lux' ? 'จุดวัดแสงสว่าง' : mode === 'sound' ? 'ผังระดับเสียง (Contour)' : 'ผังความร้อน (Heat Map)'}`);
+    }
+
+    function renderFloorButtons() {
+      const container = document.getElementById('floor-buttons-container');
+      if (!container) return;
+
+      container.innerHTML = Object.keys(FLOOR_PLANS).map((floorName) => {
+        const isActive = floorName === currentFloor;
+        const btnCls = isActive
+          ? 'bg-ax-yellow text-ax-black font-extrabold border-ax-yellow shadow-xs'
+          : 'bg-white/5 text-gray-300 hover:bg-white/10 border-white/10';
+        return `
+          <button
+            type="button"
+            onclick="selectFloor('${floorName}')"
+            class="floor-btn px-3 py-1.5 text-xs rounded border text-left transition-colors whitespace-nowrap ${btnCls}"
+          >
+            ${floorName}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectFloor(floorName) {
+      if (!FLOOR_PLANS[floorName]) return;
+      currentFloor = floorName;
+
+      // Update Header Text & Links safely
+      const floorTitleEl = document.getElementById('current-floor-title');
+      if (floorTitleEl) floorTitleEl.textContent = `แปลนผัง: ${floorName}`;
+
+      const selectedBadgeEl = document.getElementById('selected-floor-badge');
+      if (selectedBadgeEl) selectedBadgeEl.textContent = floorName;
+
+      const openPlanTabBtn = document.getElementById('btn-open-plan-tab');
+      if (openPlanTabBtn) openPlanTabBtn.href = FLOOR_PLANS[floorName];
+
+      // Update Floor Note
+      const savedNote = localStorage.getItem('ohs_floor_note_' + floorName) || '';
+      const noteInput = document.getElementById('floor-note-input');
+      if (noteInput) noteInput.value = savedNote;
+
+      // Update Buttons Style
+      renderFloorButtons();
+
+      // Show loader and update image
+      const loader = document.getElementById('plan-loading');
+      const img = document.getElementById('plan-image');
+      if (loader) loader.classList.remove('hidden');
+      if (img) {
+        delete img.dataset.triedFallback;
+        img.src = FLOOR_PLANS[floorName];
+      }
+
+      // Render Floor Pins
+      renderFloorPins();
+    }
+
+    // Drag & Drop Pin Positioning
+    function startPinDrag(e, pinId) {
+      if (!isAdminAuthenticated) return;
+      e.stopPropagation();
+      isDraggingPin = true;
+      draggedPinId = pinId;
+
+      const onMove = (moveEvent) => {
+        if (!isDraggingPin || draggedPinId !== pinId) return;
+        const img = document.getElementById('plan-image');
+        if (!img) return;
+        const rect = img.getBoundingClientRect();
+
+        const clientX = moveEvent.touches ? moveEvent.touches[0].clientX : moveEvent.clientX;
+        const clientY = moveEvent.touches ? moveEvent.touches[0].clientY : moveEvent.clientY;
+
+        const xPx = clientX - rect.left;
+        const yPx = clientY - rect.top;
+
+        const clampedX = Math.max(0, Math.min(rect.width, xPx));
+        const clampedY = Math.max(0, Math.min(rect.height, yPx));
+
+        const xPercent = ((clampedX / rect.width) * 100).toFixed(1);
+        const yPercent = ((clampedY / rect.height) * 100).toFixed(1);
+
+        const pinEl = document.getElementById(`pin-element-${pinId}`);
+        if (pinEl) {
+          pinEl.style.left = `${xPercent}%`;
+          pinEl.style.top = `${yPercent}%`;
+        }
+
+        pinEl.dataset.newX = xPercent;
+        pinEl.dataset.newY = yPercent;
+      };
+
+      const onEnd = () => {
+        if (!isDraggingPin) return;
+        const pinEl = document.getElementById(`pin-element-${pinId}`);
+        if (pinEl && pinEl.dataset.newX && pinEl.dataset.newY) {
+          const pins = getFloorPins();
+          const target = pins.find(p => p.id === pinId);
+          if (target) {
+            target.x = pinEl.dataset.newX;
+            target.y = pinEl.dataset.newY;
+            localStorage.setItem('ohs_floor_pins_' + currentFloor, JSON.stringify(pins));
+          }
+        }
+        setTimeout(() => {
+          isDraggingPin = false;
+          draggedPinId = null;
+        }, 50);
+
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onEnd);
+        window.removeEventListener('touchmove', onMove);
+        window.removeEventListener('touchend', onEnd);
+      };
+
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onEnd);
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onEnd);
+    }
+
+    function togglePlanZoom() {
+      const img = document.getElementById('plan-image');
+      const zoomText = document.getElementById('zoom-text');
+      isPlanZoomed = !isPlanZoomed;
+
+      if (isPlanZoomed) {
+        img.classList.remove('max-h-[500px]');
+        img.classList.add('scale-125', 'cursor-zoom-out');
+        zoomText.textContent = 'ย่อแปลน';
+      } else {
+        img.classList.add('max-h-[500px]');
+        img.classList.remove('scale-125', 'cursor-zoom-out');
+        zoomText.textContent = 'ขยายแปลน';
+      }
+    }
+
+    function togglePlanGrid() {
+      isGridActive = !isGridActive;
+      const overlay = document.getElementById('plan-grid-overlay');
+      const btn = document.getElementById('btn-toggle-grid');
+      const btnText = document.getElementById('grid-btn-text');
+
+      if (overlay) overlay.classList.toggle('hidden', !isGridActive);
+      if (btn) {
+        btn.classList.toggle('bg-ax-yellow', isGridActive);
+        btn.classList.toggle('text-ax-black', isGridActive);
+      }
+      if (btnText) btnText.textContent = isGridActive ? 'ปิดกริดตรวจวัด' : 'เปิดกริดตรวจวัด';
+      showToast(isGridActive ? 'เปิดเส้นกริดจำลองระยะตรวจวัดแล้ว' : 'ปิดเส้นกริดแล้ว');
+    }
+
+    function handlePinModeClick() {
+      if (!isAdminAuthenticated) {
+        showToast('สงวนสิทธิ์เฉพาะผู้ดูแลระบบ กรุณาเข้าสู่ระบบก่อนปักหมุด');
+        openAdminAuthModal();
+        return;
+      }
+      togglePinMode();
+    }
+
+    function togglePinMode() {
+      isPinMode = !isPinMode;
+      const btn = document.getElementById('btn-pin-mode');
+      const btnText = document.getElementById('pin-btn-text');
+      const stage = document.getElementById('plan-stage');
+
+      if (btn) {
+        btn.classList.toggle('bg-ax-danger', isPinMode);
+        btn.classList.toggle('text-white', isPinMode);
+      }
+      if (stage) {
+        stage.style.cursor = isPinMode ? 'crosshair' : 'default';
+      }
+      if (btnText) btnText.textContent = isPinMode ? 'กำลังปักหมุด (คลิกที่ภาพ)' : 'โหมดปักหมุด';
+      showToast(isPinMode ? 'คลิกที่ตำแหน่งใดๆ บนภาพแปลนเพื่อปักหมุด' : 'ออกจากโหมดปักหมุดแล้ว');
+    }
+
+    // Hazard Pin Meta Definitions matching Hospital Plan
+    const HAZARD_TYPES = {
+      P: { label: 'P (มุมห้อง/หัวท้าย)', color: 'bg-sky-500 text-white border-white ring-1 ring-sky-700', symbol: 'P' },
+      Q: { label: 'Q (ระหว่างโคมไฟ)', color: 'bg-amber-400 text-ax-black border-white ring-1 ring-amber-600', symbol: 'Q' },
+      R: { label: 'R (กึ่งกลางห้อง)', color: 'bg-purple-600 text-white border-white ring-1 ring-purple-800', symbol: 'R' },
+      T: { label: 'T (ริมซ้ายขวา/หัวเสา)', color: 'bg-red-600 text-white border-white ring-1 ring-red-800', symbol: 'T' },
+      A: { label: 'A (ทางเดิน/สัญจรทั่วไป)', color: 'bg-emerald-500 text-white border-white ring-1 ring-emerald-700', symbol: 'A' },
+      sound: { label: 'เสียงดัง (Sound)', color: 'bg-ax-black text-ax-yellow border-white ring-1 ring-gray-900', symbol: 'S' },
+      wbgt: { label: 'ความร้อน (WBGT)', color: 'bg-orange-600 text-white border-white ring-1 ring-orange-800', symbol: 'H' }
+    };
+
+    function onPatternPresetChange(patternVal) {
+      // reserved for preset hooks
+    }
+
+    function openSamplingGuideModal() {
+      const m = document.getElementById('sampling-guide-modal');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function closeSamplingGuideModal() {
+      const m = document.getElementById('sampling-guide-modal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function handleStageClick(e) {
+      if (!isPinMode) return;
+      if (isDraggingPin) return; // Prevent creating new pin while finishing drag
+      if (!isAdminAuthenticated) {
+        showToast('สงวนสิทธิ์เฉพาะผู้ดูแลระบบ กรุณาเข้าสู่ระบบก่อน');
+        isPinMode = false;
+        const btn = document.getElementById('btn-pin-mode');
+        const btnText = document.getElementById('pin-btn-text');
+        if (btn) btn.classList.remove('bg-ax-danger', 'text-white');
+        if (btnText) btnText.textContent = 'โหมดปักจุด';
+        openAdminAuthModal();
+        return;
+      }
+
+      const img = document.getElementById('plan-image');
+      if (!img) return;
+      const rect = img.getBoundingClientRect();
+      
+      const clickX = e.clientX - rect.left;
+      const clickY = e.clientY - rect.top;
+
+      if (clickX < 0 || clickX > rect.width || clickY < 0 || clickY > rect.height) {
+        return;
+      }
+
+      const xPercent = (clickX / rect.width) * 100;
+      const yPercent = (clickY / rect.height) * 100;
+      const baseId = Date.now();
+      const pins = getFloorPins();
+
+      // SOUND CONTOUR MODE
+      if (planDisplayMode === 'sound') {
+        const dbInput = document.getElementById('input-sound-db');
+        const dbVal = dbInput ? parseFloat(dbInput.value) || 89.0 : 89.0;
+        const areaName = prompt('ระบุชื่อจุดหรือเครื่องกำเนิดเสียง (เช่น เครื่องปั๊มน้ำ / หน่วยเวชภัณฑ์กลาง):', `จุดเสียง-${pins.filter(p => p.mode === 'sound').length + 1}`);
+        if (!areaName) return;
+
+        pins.push({
+          id: baseId,
+          mode: 'sound',
+          hazard: 'sound',
+          db: dbVal,
+          x: xPercent.toFixed(1),
+          y: yPercent.toFixed(1),
+          label: `${dbVal.toFixed(1)} dB(A)`,
+          group: areaName
+        });
+        localStorage.setItem('ohs_floor_pins_' + currentFloor, JSON.stringify(pins));
+        renderFloorPins();
+        showToast(`ปักจุดเสียง Contour ${dbVal} dB(A) เรียบร้อยแล้ว`);
+        return;
+      }
+
+      // WBGT HEAT MAP MODE
+      if (planDisplayMode === 'wbgt') {
+        const tempInput = document.getElementById('input-wbgt-temp');
+        const tempVal = tempInput ? parseFloat(tempInput.value) || 32.5 : 32.5;
+        const areaName = prompt('ระบุชื่อแหล่งกำเนิดความร้อน (เช่น จุดรีดผ้า / หม้อต้มไอน้ำ):', `จุดความร้อน-${pins.filter(p => p.mode === 'wbgt').length + 1}`);
+        if (!areaName) return;
+
+        pins.push({
+          id: baseId,
+          mode: 'wbgt',
+          hazard: 'wbgt',
+          temp: tempVal,
+          x: xPercent.toFixed(1),
+          y: yPercent.toFixed(1),
+          label: `${tempVal.toFixed(1)}°C`,
+          group: areaName
+        });
+        localStorage.setItem('ohs_floor_pins_' + currentFloor, JSON.stringify(pins));
+        renderFloorPins();
+        showToast(`ปักจุดความร้อน Heat Zone ${tempVal}°C เรียบร้อยแล้ว`);
+        return;
+      }
+
+      // LUX MODE (DEFAULT)
+      const hazardSelect = document.getElementById('pin-hazard-type');
+      const patternSelect = document.getElementById('pin-pattern-preset');
+
+      const symbolKey = hazardSelect ? hazardSelect.value : 'P';
+      const pattern = patternSelect ? patternSelect.value : 'single';
+
+      // AUTO CLUSTERS MATCHING PLAN
+      if (pattern === '1.2.1') {
+        const areaName = prompt('ระบุรหัสห้อง / พื้นที่ (เช่น ห้องผู้ป่วย 20/9):', `ห้อง-${Math.floor(Math.random() * 800 + 100)}`);
+        if (!areaName) return;
+
+        const cluster = [
+          { id: baseId + 1, mode: 'lux', hazard: 'P', x: (xPercent - 5.5).toFixed(1), y: (yPercent - 4.5).toFixed(1), label: 'P', group: areaName },
+          { id: baseId + 2, mode: 'lux', hazard: 'T', x: (xPercent - 1.8).toFixed(1), y: (yPercent - 4.5).toFixed(1), label: 'T', group: areaName },
+          { id: baseId + 3, mode: 'lux', hazard: 'T', x: (xPercent + 1.8).toFixed(1), y: (yPercent - 4.5).toFixed(1), label: 'T', group: areaName },
+          { id: baseId + 4, mode: 'lux', hazard: 'P', x: (xPercent + 5.5).toFixed(1), y: (yPercent - 4.5).toFixed(1), label: 'P', group: areaName },
+
+          { id: baseId + 5, mode: 'lux', hazard: 'Q', x: (xPercent - 5.5).toFixed(1), y: (yPercent).toFixed(1), label: 'Q', group: areaName },
+          { id: baseId + 6, mode: 'lux', hazard: 'R', x: (xPercent - 1.8).toFixed(1), y: (yPercent).toFixed(1), label: 'R', group: areaName },
+          { id: baseId + 7, mode: 'lux', hazard: 'R', x: (xPercent + 1.8).toFixed(1), y: (yPercent).toFixed(1), label: 'R', group: areaName },
+          { id: baseId + 8, mode: 'lux', hazard: 'Q', x: (xPercent + 5.5).toFixed(1), y: (yPercent).toFixed(1), label: 'Q', group: areaName },
+
+          { id: baseId + 9, mode: 'lux', hazard: 'P', x: (xPercent - 5.5).toFixed(1), y: (yPercent + 4.5).toFixed(1), label: 'P', group: areaName },
+          { id: baseId + 10, mode: 'lux', hazard: 'T', x: (xPercent - 1.8).toFixed(1), y: (yPercent + 4.5).toFixed(1), label: 'T', group: areaName },
+          { id: baseId + 11, mode: 'lux', hazard: 'T', x: (xPercent + 1.8).toFixed(1), y: (yPercent + 4.5).toFixed(1), label: 'T', group: areaName },
+          { id: baseId + 12, mode: 'lux', hazard: 'P', x: (xPercent + 5.5).toFixed(1), y: (yPercent + 4.5).toFixed(1), label: 'P', group: areaName },
+        ];
+        cluster.forEach(p => pins.push(p));
+        localStorage.setItem('ohs_floor_pins_' + currentFloor, JSON.stringify(pins));
+        renderFloorPins();
+        showToast(`ปักชุดพื้นที่ [${areaName}] ครบทั้ง 12 จุด (P, T, Q, R) แล้ว ลบหรือขยับรายจุดได้`);
+        return;
+      }
+
+      if (pattern === 'corridor_A') {
+        const lineName = prompt('ระบุรหัสทางเดิน/สัญจร (เช่น ทางสัญจรห้อง 901-912):', `ทางเดิน-${Math.floor(Math.random() * 800 + 100)}`);
+        if (!lineName) return;
+
+        const corridor = [
+          { id: baseId + 1, mode: 'lux', hazard: 'A', x: (xPercent - 6).toFixed(1), y: (yPercent).toFixed(1), label: 'A', group: lineName },
+          { id: baseId + 2, mode: 'lux', hazard: 'A', x: (xPercent - 3).toFixed(1), y: (yPercent).toFixed(1), label: 'A', group: lineName },
+          { id: baseId + 3, mode: 'lux', hazard: 'A', x: (xPercent).toFixed(1), y: (yPercent).toFixed(1), label: 'A', group: lineName },
+          { id: baseId + 4, mode: 'lux', hazard: 'A', x: (xPercent + 3).toFixed(1), y: (yPercent).toFixed(1), label: 'A', group: lineName },
+          { id: baseId + 5, mode: 'lux', hazard: 'A', x: (xPercent + 6).toFixed(1), y: (yPercent).toFixed(1), label: 'A', group: lineName },
+        ];
+        corridor.forEach(p => pins.push(p));
+        localStorage.setItem('ohs_floor_pins_' + currentFloor, JSON.stringify(pins));
+        renderFloorPins();
+        showToast(`ปักแนวทางเดิน 5 จุด A เรียบร้อยแล้ว`);
+        return;
+      }
+
+      if (pattern === '1.2.2') {
+        const offset = 3.5;
+        const clusterName = prompt('ระบุรหัสห้อง / โคมไฟ:', `ห้อง-${Math.floor(Math.random() * 800 + 100)}`);
+        if (!clusterName) return;
+
+        const cluster = [
+          { id: baseId + 1, mode: 'lux', hazard: 'P', x: (xPercent - offset).toFixed(1), y: (yPercent - offset).toFixed(1), label: 'P', group: clusterName },
+          { id: baseId + 2, mode: 'lux', hazard: 'P', x: (xPercent + offset).toFixed(1), y: (yPercent - offset).toFixed(1), label: 'P', group: clusterName },
+          { id: baseId + 3, mode: 'lux', hazard: 'P', x: (xPercent - offset).toFixed(1), y: (yPercent + offset).toFixed(1), label: 'P', group: clusterName },
+          { id: baseId + 4, mode: 'lux', hazard: 'P', x: (xPercent + offset).toFixed(1), y: (yPercent + offset).toFixed(1), label: 'P', group: clusterName },
+        ];
+        cluster.forEach(p => pins.push(p));
+        localStorage.setItem('ohs_floor_pins_' + currentFloor, JSON.stringify(pins));
+        renderFloorPins();
+        showToast(`ปักชุด 4 จุด P เรียบร้อยแล้ว`);
+        return;
+      }
+
+      // SINGLE POINT (Default Lux)
+      const hMeta = HAZARD_TYPES[symbolKey] || HAZARD_TYPES.P;
+      pins.push({
+        id: baseId,
+        mode: 'lux',
+        hazard: symbolKey,
+        x: xPercent.toFixed(1),
+        y: yPercent.toFixed(1),
+        label: hMeta.symbol,
+        group: ''
+      });
+      localStorage.setItem('ohs_floor_pins_' + currentFloor, JSON.stringify(pins));
+      renderFloorPins();
+      showToast(`ปักจุด "${hMeta.symbol}" สำเร็จ (คลิกเพื่อลบ หรือลากย้ายจุดได้)`);
+    }
+
+    function renderFloorPins() {
+      const container = document.getElementById('plan-pins-container');
+      const pinsLabel = document.getElementById('floor-pins-label');
+      const sidebarCount = document.getElementById('sidebar-marker-count');
+      if (!container) return;
+
+      const allPins = getFloorPins();
+      // Filter pins according to current view mode (fallback to 'lux' if pin.mode is undefined)
+      const visiblePins = allPins.filter(pin => (pin.mode || 'lux') === planDisplayMode);
+
+      if (pinsLabel) pinsLabel.textContent = `${visiblePins.length} จุด (${planDisplayMode.toUpperCase()})`;
+      if (sidebarCount) sidebarCount.textContent = `${visiblePins.length} จุด`;
+
+      container.innerHTML = visiblePins.map((pin) => {
+        // 1. NOISE CONTOUR MODE RENDERING (Multi-ring radial gradient matching Sound-Monitoring)
+        if (pin.mode === 'sound') {
+          const dbVal = pin.db || 85.0;
+          return `
+            <div
+              id="pin-element-${pin.id}"
+              class="absolute transform -translate-x-1/2 -translate-y-1/2 pointer-events-auto group cursor-grab active:cursor-grabbing z-20 touch-none"
+              style="left: ${pin.x}%; top: ${pin.y}%;"
+              onmousedown="startPinDrag(event, ${pin.id})"
+              ontouchstart="startPinDrag(event, ${pin.id})"
+            >
+              <!-- Multi-layered Noise Contour Radial Rings (Exact matching image) -->
+              <div class="relative flex items-center justify-center">
+                <!-- Outer Green Zone (50 - 75 dB) -->
+                <div class="absolute w-36 h-36 sm:w-48 sm:h-48 rounded-full pointer-events-none opacity-40 bg-[radial-gradient(circle,rgba(74,222,128,0.7)_0%,rgba(34,197,94,0.45)_50%,transparent_75%)] border border-green-500/30"></div>
+                <!-- Middle Yellow-Orange Zone (75 - 85 dB) -->
+                <div class="absolute w-20 h-20 sm:w-28 sm:h-28 rounded-full pointer-events-none opacity-60 bg-[radial-gradient(circle,rgba(251,191,36,0.9)_0%,rgba(249,115,22,0.6)_60%,transparent_85%)] border border-amber-400/50"></div>
+                <!-- Inner Red Core Zone (>= 85 dB) -->
+                <div class="absolute w-10 h-10 sm:w-14 sm:h-14 rounded-full pointer-events-none opacity-75 bg-[radial-gradient(circle,rgba(239,68,68,0.95)_0%,rgba(185,28,28,0.7)_70%,transparent_90%)]"></div>
+
+                <!-- Center dB Measurement Badge -->
+                <div class="relative z-10 bg-ax-black text-white border-2 border-ax-yellow px-2 py-0.5 rounded-full font-mono text-[10px] sm:text-xs font-black shadow-lg flex items-center gap-1 select-none hover:scale-110 transition-transform">
+                  <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                  <span>${dbVal.toFixed(1)} dB(A)</span>
+                </div>
+              </div>
+
+              <!-- Context Popup with Quick Delete button -->
+              <div class="opacity-0 group-hover:opacity-100 transition-opacity bg-ax-black text-white text-[10px] px-2 py-1 rounded shadow-xl absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap z-30 font-bold border border-ax-yellow flex items-center gap-2 pointer-events-auto">
+                <span>[เสียง] ${pin.group || 'จุดกำเนิดเสียง'}: ${dbVal.toFixed(1)} dB(A)</span>
+                <button
+                  type="button"
+                  onclick="removePin(${pin.id}, event)"
+                  class="bg-red-600 hover:bg-red-700 text-white px-1.5 py-0.5 rounded text-[9px] cursor-pointer"
+                >✕ ลบ</button>
+              </div>
+            </div>
+          `;
+        }
+
+        // 2. WBGT HEAT MAP MODE RENDERING (Thermal diffusion gradient matching WBGT image)
+        if (pin.mode === 'wbgt') {
+          const tempVal = pin.temp || 32.0;
+          let zoneBg = 'bg-orange-500';
+          let ringBorder = 'border-orange-500';
+          if (tempVal < 28) { zoneBg = 'bg-emerald-500'; ringBorder = 'border-emerald-500'; }
+          else if (tempVal < 30) { zoneBg = 'bg-amber-400'; ringBorder = 'border-amber-400'; }
+          else if (tempVal >= 32) { zoneBg = 'bg-red-600'; ringBorder = 'border-red-600'; }
+
+          return `
+            <div
+              id="pin-element-${pin.id}"
+              class="absolute transform -translate-x-1/2 -translate-y-1/2 pointer-events-auto group cursor-grab active:cursor-grabbing z-20 touch-none"
+              style="left: ${pin.x}%; top: ${pin.y}%;"
+              onmousedown="startPinDrag(event, ${pin.id})"
+              ontouchstart="startPinDrag(event, ${pin.id})"
+            >
+              <!-- Thermal Diffusion Glow (Exact matching WBGT Heat Map image) -->
+              <div class="relative flex items-center justify-center">
+                <!-- Broad Heat Diffusion Radial Aura -->
+                <div class="absolute w-40 h-40 sm:w-56 sm:h-56 rounded-full pointer-events-none opacity-45 bg-[radial-gradient(circle,rgba(249,115,22,0.8)_0%,rgba(234,88,12,0.4)_45%,rgba(251,191,36,0.2)_70%,transparent_85%)] blur-[2px]"></div>
+                <!-- Core Hotspot Glow -->
+                <div class="absolute w-16 h-16 sm:w-24 sm:h-24 rounded-full pointer-events-none opacity-70 bg-[radial-gradient(circle,rgba(220,38,38,0.9)_0%,rgba(234,88,12,0.6)_65%,transparent_85%)]"></div>
+
+                <!-- Center Temp Pin -->
+                <div class="relative z-10 ${zoneBg} text-white border-2 border-white px-2 py-0.5 rounded font-mono text-[10px] sm:text-xs font-black shadow-lg flex items-center gap-1 select-none hover:scale-110 transition-transform">
+                  <span>🔥 ${tempVal.toFixed(1)} °C</span>
+                </div>
+              </div>
+
+              <!-- Context Popup with Quick Delete button -->
+              <div class="opacity-0 group-hover:opacity-100 transition-opacity bg-ax-black text-white text-[10px] px-2 py-1 rounded shadow-xl absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap z-30 font-bold border border-ax-yellow flex items-center gap-2 pointer-events-auto">
+                <span>[ความร้อน] ${pin.group || 'แหล่งความร้อน'}: ${tempVal.toFixed(1)} °C</span>
+                <button
+                  type="button"
+                  onclick="removePin(${pin.id}, event)"
+                  class="bg-red-600 hover:bg-red-700 text-white px-1.5 py-0.5 rounded text-[9px] cursor-pointer"
+                >✕ ลบ</button>
+              </div>
+            </div>
+          `;
+        }
+
+        // 3. LUX LIGHTING MODE RENDERING (Exact circular markers A, P, Q, R, T)
+        const h = HAZARD_TYPES[pin.hazard] || HAZARD_TYPES.P;
+        return `
+          <div
+            id="pin-element-${pin.id}"
+            class="absolute transform -translate-x-1/2 -translate-y-1/2 pointer-events-auto group cursor-grab active:cursor-grabbing z-20 touch-none"
+            style="left: ${pin.x}%; top: ${pin.y}%;"
+            onmousedown="startPinDrag(event, ${pin.id})"
+            ontouchstart="startPinDrag(event, ${pin.id})"
+            title="[${h.label}] คลิกค้างเพื่อลากย้าย หรือคลิกเพื่อลบ"
+          >
+            <!-- Circular Pin matching Hospital Drawing -->
+            <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full ${h.color} border-2 flex items-center justify-center font-mono font-black text-[10px] sm:text-[11px] shadow-sm select-none hover:scale-125 transition-transform">
+              ${pin.label}
+            </div>
+
+            <!-- Context Popup with Quick Delete button -->
+            <div class="opacity-0 group-hover:opacity-100 transition-opacity bg-ax-black text-white text-[10px] px-2 py-1 rounded shadow-xl absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap z-30 font-bold border border-ax-yellow flex items-center gap-2 pointer-events-auto">
+              <span>จุด [${pin.label}] ${pin.group ? pin.group : ''}</span>
+              <button
+                type="button"
+                onclick="removePin(${pin.id}, event)"
+                class="bg-red-600 hover:bg-red-700 text-white px-1.5 py-0.5 rounded text-[9px] cursor-pointer"
+                title="ลบเฉพาะจุดนี้"
+              >✕ ลบจุดนี้</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function removePin(pinId, e) {
+      if (e) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+      if (!isAdminAuthenticated) {
+        showToast('สงวนสิทธิ์เฉพาะผู้ดูแลระบบในการลบจุด');
+        openAdminAuthModal();
+        return;
+      }
+      let pins = getFloorPins();
+      pins = pins.filter(p => p.id !== pinId);
+      localStorage.setItem('ohs_floor_pins_' + currentFloor, JSON.stringify(pins));
+      renderFloorPins();
+      showToast('ลบจุดตรวจเรียบร้อยแล้ว');
+    }
+
+    function clearFloorPins() {
+      if (!isAdminAuthenticated) {
+        showToast('สงวนสิทธิ์เฉพาะผู้ดูแลระบบในการล้างหมุด');
+        openAdminAuthModal();
+        return;
+      }
+      if (!confirm(`ต้องการลบจุดตรวจทั้งหมดบน ${currentFloor} ใช่หรือไม่?`)) return;
+      localStorage.removeItem('ohs_floor_pins_' + currentFloor);
+      renderFloorPins();
+      showToast(`ล้างจุดตรวจทั้งหมดบน ${currentFloor} แล้ว`);
+    }
+
+    function saveFloorNote() {
+      const noteInput = document.getElementById('floor-note-input');
+      if (!noteInput) return;
+      const text = noteInput.value.trim();
+      localStorage.setItem('ohs_floor_note_' + currentFloor, text);
+      showToast(`บันทึกข้อสังเกต ${currentFloor} เรียบร้อยแล้ว`);
+    }
+
+    // 5. Calibration Storage Management (Editable by Admin)
+    const CALIBRATION_STORAGE_KEY = 'ohs_hospital_calibration_data_v2';
+    const DEFAULT_CALIBRATION_DATA = [
+      {
+        id: "LUX-M01",
+        name: "Digital Lux Meter (Cos-Corrected)",
+        cert: "CAL-LUX-2026-041",
+        lastCal: "15 มี.ค. 2569",
+        nextCal: "14 มี.ค. 2570",
+        status: "ready", // ready, pending, warning
+        statusText: "พร้อมใช้งาน"
+      },
+      {
+        id: "SLM-M02",
+        name: "Integrating Sound Level Meter (Type 1/2)",
+        cert: "CAL-NOISE-2026-019",
+        lastCal: "10 ม.ค. 2569",
+        nextCal: "09 ม.ค. 2570",
+        status: "warning",
+        statusText: "เตรียมส่งสอบเทียบ"
+      },
+      {
+        id: "WBGT-M03",
+        name: "Heat Stress WBGT Meter Set",
+        cert: "CAL-WBGT-2026-088",
+        lastCal: "02 พ.ค. 2569",
+        nextCal: "01 พ.ค. 2570",
+        status: "ready",
+        statusText: "พร้อมใช้งาน"
+      }
+    ];
+
+    function getCalibrationData() {
+      try {
+        const raw = localStorage.getItem(CALIBRATION_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : DEFAULT_CALIBRATION_DATA;
+      } catch (err) {
+        return DEFAULT_CALIBRATION_DATA;
+      }
+    }
+
+    function renderCalibrationTable() {
+      const tbody = document.getElementById('calibration-table-body');
+      if (!tbody) return;
+      const data = getCalibrationData();
+
+      tbody.innerHTML = data.map((item) => {
+        let badgeCls = 'bg-ax-successBg text-ax-success border-emerald-200';
+        if (item.status === 'warning') badgeCls = 'bg-ax-warningBg text-ax-warning border-amber-200';
+        if (item.status === 'danger') badgeCls = 'bg-ax-dangerBg text-ax-danger border-red-200';
+
+        return `
+          <tr class="hover:bg-ax-bg/70 transition-colors">
+            <td class="px-4 py-3 font-mono font-bold text-ax-black">${item.id}</td>
+            <td class="px-4 py-3 text-ax-textPrimary">${item.name}</td>
+            <td class="px-4 py-3 font-mono text-xs text-ax-textSecondary">${item.cert}</td>
+            <td class="px-4 py-3 font-mono text-xs">${item.lastCal}</td>
+            <td class="px-4 py-3 font-mono text-xs font-semibold">${item.nextCal}</td>
+            <td class="px-4 py-3 text-right">
+              <span class="inline-block font-mono text-[11px] font-bold ${badgeCls} border px-2 py-0.5 rounded">
+                ${item.statusText}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAdminCalibrationForms() {
+      const container = document.getElementById('admin-cal-instruments-container');
+      if (!container) return;
+      const data = getCalibrationData();
+
+      container.innerHTML = data.map((item, idx) => `
+        <div class="bg-ax-bg border border-ax-border rounded p-2.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-ax-black">${item.id} — ${item.name}</span>
+            <select id="cal-status-${idx}" class="text-[11px] border border-ax-border rounded p-1 font-semibold">
+              <option value="ready" ${item.status === 'ready' ? 'selected' : ''}>พร้อมใช้งาน</option>
+              <option value="warning" ${item.status === 'warning' ? 'selected' : ''}>เตรียมส่งสอบเทียบ</option>
+              <option value="danger" ${item.status === 'danger' ? 'selected' : ''}>หมดอายุ/งดใช้</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] text-ax-textMuted mb-0.5">เลขใบรับรอง (Cert No.)</label>
+              <input id="cal-cert-${idx}" type="text" value="${item.cert}" class="w-full bg-white border border-ax-border rounded p-1 font-mono text-xs" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-ax-textMuted mb-0.5">สอบเทียบล่าสุด</label>
+              <input id="cal-last-${idx}" type="text" value="${item.lastCal}" class="w-full bg-white border border-ax-border rounded p-1 font-mono text-xs" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-ax-textMuted mb-0.5">ครบกำหนดถัดไป</label>
+              <input id="cal-next-${idx}" type="text" value="${item.nextCal}" class="w-full bg-white border border-ax-border rounded p-1 font-mono text-xs" />
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 6. Admin Authentication & Session Security (Passcode: 2429)
+    let isAdminAuthenticated = false;
+
+    function openAdminAuthModal() {
+      if (isAdminAuthenticated) {
+        openSyncModal();
+        return;
+      }
+      const pinInput = document.getElementById('admin-pin');
+      const err = document.getElementById('admin-auth-error');
+      if (pinInput) pinInput.value = '';
+      if (err) err.classList.add('hidden');
+      document.getElementById('admin-auth-modal').classList.remove('hidden');
+      if (pinInput) setTimeout(() => pinInput.focus(), 100);
+    }
+
+    function closeAdminAuthModal() {
+      document.getElementById('admin-auth-modal').classList.add('hidden');
+    }
+
+    function handleAdminAuth(e) {
+      if (e) e.preventDefault();
+      const pin = (document.getElementById('admin-pin').value || '').trim();
+      const err = document.getElementById('admin-auth-error');
+
+      // Verified Passcode
+      if (pin === '2429') {
+        isAdminAuthenticated = true;
+        closeAdminAuthModal();
+        updateAdminStatusUI();
+        openSyncModal();
+        showToast('ยืนยันตัวตนสำเร็จ');
+      } else {
+        if (err) err.classList.remove('hidden');
+        const pinInput = document.getElementById('admin-pin');
+        if (pinInput) {
+          pinInput.select();
+          pinInput.focus();
+        }
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminAuthenticated = false;
+      isPinMode = false;
+      const btn = document.getElementById('btn-pin-mode');
+      const btnText = document.getElementById('pin-btn-text');
+      const stage = document.getElementById('plan-stage');
+      if (btn) btn.classList.remove('bg-ax-danger', 'text-white');
+      if (btnText) btnText.textContent = 'โหมดปักหมุดจุดตรวจ';
+      if (stage) stage.style.cursor = 'default';
+      
+      closeSyncModal();
+      updateAdminStatusUI();
+      showToast('ออกจากระบบเรียบร้อยแล้ว');
+    }
+
+    function updateAdminStatusUI() {
+      const topbarText = document.getElementById('topbar-admin-status-text');
+      const btnText = document.getElementById('btn-admin-edit-text');
+
+      if (isAdminAuthenticated) {
+        if (topbarText) topbarText.textContent = 'สถานะ: ยืนยันตัวตนแล้ว';
+        if (btnText) btnText.textContent = 'แก้ไขยอด & ข้อมูล (เข้าสู่ระบบแล้ว)';
+      } else {
+        if (topbarText) topbarText.textContent = 'เข้าสู่ระบบ';
+        if (btnText) btnText.textContent = 'จัดการยอดตรวจ & ปีงบ';
+      }
+    }
+
+    // 7. Metrics & Fiscal Year Storage Handling
+    const SYNC_STORAGE_KEY = 'ohs_hospital_synced_metrics_v4';
+    const DEFAULT_METRICS = {
+      fiscalYear: "ปีงบประมาณ 2569 - 2570",
+      lux: { total: 91, done: 43, pending: 48, postpone: 0, label: "แผนตรวจประจำปีงบประมาณ 2570" },
+      sound: { total: 89, done: 1, pending: 88, confirmed: 0, label: "แผนตรวจเสียง ปีงบ 70 รายเดือน" },
+      wbgt: { total: 85, done: 4, pending: 81, booked: 4, label: "แผนตรวจความร้อน ปีงบประมาณ 2569" },
+      lastSync: new Date().toLocaleDateString('th-TH')
+    };
+
+    function getMetrics() {
+      try {
+        const raw = localStorage.getItem(SYNC_STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_METRICS };
+        return JSON.parse(raw);
+      } catch (e) {
+        return { ...DEFAULT_METRICS };
+      }
+    }
+
+    function applyFiscalPreset(val) {
+      const input = document.getElementById('input-fiscal-year-text');
+      if (val !== 'custom' && input) {
+        input.value = val;
+      }
+    }
+
+    function updateDashboardDisplay() {
+      const m = getMetrics();
+
+      // Update Fiscal Year everywhere
+      const fiscalText = m.fiscalYear || "ปีงบประมาณ 2569 - 2570";
+      const displayFiscal = document.getElementById('display-fiscal-year');
+      if (displayFiscal) displayFiscal.textContent = fiscalText;
+
+      // 1. Lux Individual Progress
+      document.getElementById('lux-total').textContent = m.lux.total;
+      document.getElementById('lux-done').textContent = m.lux.done;
+      document.getElementById('lux-pending').textContent = m.lux.pending;
+      document.getElementById('lux-postpone').textContent = m.lux.postpone;
+      const luxPercent = m.lux.total ? ((m.lux.done / m.lux.total) * 100).toFixed(1) : '0.0';
+      document.getElementById('lux-percent-badge').textContent = `${luxPercent}%`;
+      document.getElementById('lux-progress-ratio').textContent = `${m.lux.done} / ${m.lux.total} หน่วยงาน`;
+      document.getElementById('lux-progress-bar').style.width = `${Math.min(100, Math.max(0, luxPercent))}%`;
+
+      // 2. Sound Individual Progress
+      document.getElementById('sound-total').textContent = m.sound.total;
+      document.getElementById('sound-done').textContent = m.sound.done;
+      document.getElementById('sound-pending').textContent = m.sound.pending;
+      document.getElementById('sound-confirmed').textContent = m.sound.confirmed;
+      const soundPercent = m.sound.total ? ((m.sound.done / m.sound.total) * 100).toFixed(1) : '0.0';
+      document.getElementById('sound-percent-badge').textContent = `${soundPercent}%`;
+      document.getElementById('sound-progress-ratio').textContent = `${m.sound.done} / ${m.sound.total} รายการ`;
+      document.getElementById('sound-progress-bar').style.width = `${Math.min(100, Math.max(0, soundPercent))}%`;
+
+      // 3. WBGT Individual Progress
+      document.getElementById('wbgt-total').textContent = m.wbgt.total;
+      document.getElementById('wbgt-done').textContent = m.wbgt.done;
+      document.getElementById('wbgt-pending').textContent = m.wbgt.pending;
+      document.getElementById('wbgt-booked').textContent = m.wbgt.booked;
+      const wbgtPercent = m.wbgt.total ? ((m.wbgt.done / m.wbgt.total) * 100).toFixed(1) : '0.0';
+      document.getElementById('wbgt-percent-badge').textContent = `${wbgtPercent}%`;
+      document.getElementById('wbgt-progress-ratio').textContent = `${m.wbgt.done} / ${m.wbgt.total} หน่วยงาน`;
+      document.getElementById('wbgt-progress-bar').style.width = `${Math.min(100, Math.max(0, wbgtPercent))}%`;
+
+      if (m.lastSync) {
+        document.getElementById('sync-timestamp').textContent = `ซิงค์แล้วล่าสุด: ${m.lastSync}`;
+      }
+
+      renderCalibrationTable();
+    }
+
+    // Modal Sync Handlers
+    function openSyncModal() {
+      if (!isAdminAuthenticated) {
+        openAdminAuthModal();
+        return;
+      }
+      const m = getMetrics();
+
+      const fiscalInput = document.getElementById('input-fiscal-year-text');
+      if (fiscalInput) fiscalInput.value = m.fiscalYear || "ปีงบประมาณ 2569 - 2570";
+
+      document.getElementById('input-lux-total').value = m.lux.total;
+      document.getElementById('input-lux-done').value = m.lux.done;
+      document.getElementById('input-lux-pending').value = m.lux.pending;
+
+      document.getElementById('input-sound-total').value = m.sound.total;
+      document.getElementById('input-sound-done').value = m.sound.done;
+      document.getElementById('input-sound-pending').value = m.sound.pending;
+
+      document.getElementById('input-wbgt-total').value = m.wbgt.total;
+      document.getElementById('input-wbgt-done').value = m.wbgt.done;
+      document.getElementById('input-wbgt-pending').value = m.wbgt.pending;
+
+      renderAdminCalibrationForms();
+      document.getElementById('sync-modal').classList.remove('hidden');
+    }
+
+    function closeSyncModal() {
+      document.getElementById('sync-modal').classList.add('hidden');
+    }
+
+    function saveSyncedStats() {
+      if (!isAdminAuthenticated) {
+        showToast('ต้องใช้สิทธิ์ Admin เพื่อบันทึกข้อมูล');
+        return;
+      }
+
+      const current = getMetrics();
+      const fiscalYearVal = (document.getElementById('input-fiscal-year-text').value || '').trim() || current.fiscalYear;
+
+      const updated = {
+        ...current,
+        fiscalYear: fiscalYearVal,
+        lux: {
+          ...current.lux,
+          total: parseInt(document.getElementById('input-lux-total').value, 10) || 0,
+          done: parseInt(document.getElementById('input-lux-done').value, 10) || 0,
+          pending: parseInt(document.getElementById('input-lux-pending').value, 10) || 0,
+        },
+        sound: {
+          ...current.sound,
+          total: parseInt(document.getElementById('input-sound-total').value, 10) || 0,
+          done: parseInt(document.getElementById('input-sound-done').value, 10) || 0,
+          pending: parseInt(document.getElementById('input-sound-pending').value, 10) || 0,
+        },
+        wbgt: {
+          ...current.wbgt,
+          total: parseInt(document.getElementById('input-wbgt-total').value, 10) || 0,
+          done: parseInt(document.getElementById('input-wbgt-done').value, 10) || 0,
+          pending: parseInt(document.getElementById('input-wbgt-pending').value, 10) || 0,
+        },
+        lastSync: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.'
+      };
+
+      // Save Calibration Instruments Form
+      const calData = getCalibrationData();
+      const updatedCal = calData.map((item, idx) => {
+        const certEl = document.getElementById(`cal-cert-${idx}`);
+        const lastEl = document.getElementById(`cal-last-${idx}`);
+        const nextEl = document.getElementById(`cal-next-${idx}`);
+        const statusEl = document.getElementById(`cal-status-${idx}`);
+
+        let sText = 'พร้อมใช้งาน';
+        if (statusEl.value === 'warning') sText = 'เตรียมส่งสอบเทียบ';
+        if (statusEl.value === 'danger') sText = 'หมดอายุ/งดใช้';
+
+        return {
+          ...item,
+          cert: certEl ? certEl.value.trim() : item.cert,
+          lastCal: lastEl ? lastEl.value.trim() : item.lastCal,
+          nextCal: nextEl ? nextEl.value.trim() : item.nextCal,
+          status: statusEl ? statusEl.value : item.status,
+          statusText: sText
+        };
+      });
+
+      localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(updated));
+      localStorage.setItem(CALIBRATION_STORAGE_KEY, JSON.stringify(updatedCal));
+
+      updateDashboardDisplay();
+      closeSyncModal();
+      showToast('อัปเดตยอด ปีงบ และข้อมูลสอบเทียบสำเร็จแล้ว');
+    }
+
+    function resetToDefaultScreenStats() {
+      if (!isAdminAuthenticated) return;
+      localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(DEFAULT_METRICS));
+      localStorage.setItem(CALIBRATION_STORAGE_KEY, JSON.stringify(DEFAULT_CALIBRATION_DATA));
+      openSyncModal();
+      updateDashboardDisplay();
+      showToast('คืนค่าตัวเลขตามหน้าจอจริงแล้ว');
+    }
+
+    // 8. Sub-Module Search Filter
     const searchInput = document.getElementById('module-search');
     const resetBtn = document.getElementById('btn-reset-filter');
     const moduleCards = document.querySelectorAll('.module-card');
@@ -840,8 +2728,8 @@
         if (match) visibleCount++;
       });
 
-      resetBtn.classList.toggle('hidden', query.length === 0);
-      emptyState.classList.toggle('hidden', visibleCount > 0);
+      if (resetBtn) resetBtn.classList.toggle('hidden', query.length === 0);
+      if (emptyState) emptyState.classList.toggle('hidden', visibleCount > 0);
     }
 
     function resetSearch() {
@@ -854,7 +2742,7 @@
       searchInput.addEventListener('input', filterModules);
     }
 
-    // 5. Standard Reference Tabs
+    // 9. Statutory Standard Tabs
     function switchStandardTab(tabKey) {
       const tabs = document.querySelectorAll('.std-tab');
       const panels = document.querySelectorAll('.std-panel');
@@ -878,7 +2766,7 @@
       }
     }
 
-    // 6. In-Page Preview Modal
+    // 10. In-Page Preview Modal
     const modal = document.getElementById('preview-modal');
     const modalIframe = document.getElementById('modal-iframe');
     const modalTitle = document.getElementById('modal-title');
@@ -900,17 +2788,37 @@
       document.body.classList.remove('overflow-hidden');
     }
 
-    // Close modal on Escape key or backdrop click
+    // 11. Desktop Keyboard Shortcuts & Navigation
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-        closePreviewModal();
+      // Hotkey: Ctrl + K or Alt + A
+      if ((e.ctrlKey && e.key.toLowerCase() === 'k') || (e.altKey && e.key.toLowerCase() === 'a')) {
+        e.preventDefault();
+        openAdminAuthModal();
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        if (!modal.classList.contains('hidden')) closePreviewModal();
+        const syncModal = document.getElementById('sync-modal');
+        if (syncModal && !syncModal.classList.contains('hidden')) closeSyncModal();
+        const authModal = document.getElementById('admin-auth-modal');
+        if (authModal && !authModal.classList.contains('hidden')) closeAdminAuthModal();
       }
     });
 
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        closePreviewModal();
+    // Initialize View
+    window.addEventListener('DOMContentLoaded', () => {
+      const planImg = document.getElementById('plan-image');
+      if (planImg) {
+        planImg.addEventListener('load', onPlanLoaded);
+        planImg.addEventListener('error', () => onPlanError(planImg));
+        if (planImg.complete) onPlanLoaded();
       }
+
+      renderFloorButtons();
+      selectFloor('ชั้น 1');
+      updateDashboardDisplay();
+      updateAdminStatusUI();
     });
   </script>
 </body>

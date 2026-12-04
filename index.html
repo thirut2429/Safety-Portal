@@ -1,17 +1,917 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    
-    <!-- ส่วนตั้งค่าข้อความที่จะแสดงตอนแชร์ลิงก์ -->
-    <title>ศูนย์อาชีวอนามัยและความปลอดภัย | โรงพยาบาลกลาง</title>
-    <meta property="og:title" content="ศูนย์อาชีวอนามัยและความปลอดภัย">
-    <meta property="og:description" content="ระบบจัดการข้อมูลและรายงาน ศูนย์อาชีวอนามัยและความปลอดภัย โรงพยาบาลกลาง">
-    
-    <!-- ส่วนสคริปต์เด้งไปหน้า Apps Script -->
-    <meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbwHMo58Q4aGTHX_Sh5mmxDMvK0WGe5furvoOe8GMpeVYh9sm26U4zvGBgXxambydjhO/exec">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบงานตรวจวัดสภาวะแวดล้อมในการทำงาน — จป.วิชาชีพ (OHS Monitoring Hub)</title>
+
+  <!-- Google Fonts: Inter, IBM Plex Sans Thai & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Design Tokens (Axelent Safety Book Style Kit) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ax: {
+              yellow: '#FFD100',       /* RAL 1018 Safety Yellow */
+              yellowHover: '#E6BC00',
+              yellowSoft: '#FFF8D6',
+              black: '#181A1B',        /* RAL 9011 Graphite Black */
+              charcoal: '#2B2E30',
+              bg: '#F6F7F8',
+              surface: '#FFFFFF',
+              surfaceAlt: '#EFF1F3',
+              border: '#D9DDE2',
+              textPrimary: '#181A1B',
+              textSecondary: '#4D545C',
+              textMuted: '#6F7780',
+              danger: '#D92D20',
+              dangerBg: '#FEF3F2',
+              info: '#0057B8',
+              infoBg: '#EFF6FF',
+              success: '#12805C',
+              successBg: '#ECFDF5',
+            }
+          },
+          fontFamily: {
+            sans: ['"IBM Plex Sans Thai"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          backgroundImage: {
+            'tech-grid': 'linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)',
+          },
+          backgroundSize: {
+            'tech-grid': '32px 32px',
+          }
+        }
+      }
+    };
+  </script>
 </head>
-<body style="font-family: 'Kanit', sans-serif; text-align: center; margin-top: 20%;">
-    <p>กำลังเข้าสู่ระบบ กรุณารอสักครู่...</p>
+<body class="bg-ax-bg text-ax-textPrimary font-sans antialiased selection:bg-ax-yellow selection:text-ax-black min-h-screen flex flex-col">
+
+  <!-- =====================================================================
+       STICKY TOPBAR NAVIGATION
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-ax-black text-white border-b-4 border-ax-yellow shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[68px] flex items-center justify-between gap-4">
+      <!-- Brand Identity with Custom Logo -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 bg-white rounded p-1 flex items-center justify-center overflow-hidden border border-ax-yellow/60 shrink-0">
+          <img
+            src="https://drive.google.com/thumbnail?id=11dylCDhtUDKKZsWAmB88QuKrIRVO-rJi&sz=w256"
+            alt="โลโก้หน่วยงาน จป.วิชาชีพ"
+            class="w-full h-full object-contain"
+            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='https://lh3.googleusercontent.com/d/11dylCDhtUDKKZsWAmB88QuKrIRVO-rJi';}else{this.style.display='none';this.nextElementSibling.classList.remove('hidden');}"
+          />
+          <span class="hidden w-full h-full bg-ax-yellow text-ax-black font-extrabold text-xs rounded flex items-center justify-center tracking-tighter">
+            จป.
+          </span>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-bold text-sm sm:text-base tracking-wide">
+            ศูนย์ปฏิบัติการตรวจวัดสภาวะแวดล้อม
+          </span>
+          <span class="block text-[11px] sm:text-xs text-gray-400">
+            เจ้าหน้าที่ความปลอดภัยในการทำงาน ระดับวิชาชีพ (จป.วิชาชีพ)
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
+        <a href="#modules" class="hover:text-ax-yellow transition-colors">เครื่องมือตรวจวัด (3)</a>
+        <a href="#standards" class="hover:text-ax-yellow transition-colors">ค่ามาตรฐานตามกฎหมาย</a>
+        <a href="#guidelines" class="hover:text-ax-yellow transition-colors">แนวทางควบคุมความเสี่ยง</a>
+      </nav>
+
+      <!-- Live System Pill -->
+      <div class="flex items-center gap-2 bg-white/5 border border-white/15 rounded px-3 py-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-mono text-[11px] font-semibold tracking-wider text-gray-200 uppercase">
+          OHS · 3 Modules Ready
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HERO SECTION (DARK INDUSTRIAL GRID)
+  ====================================================================== -->
+  <section id="top" class="bg-ax-black text-white relative overflow-hidden bg-tech-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+        <!-- Left Content -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-ax-yellow mb-4">
+            <span class="w-4 h-0.5 bg-ax-yellow inline-block"></span>
+            Professional Safety Officer · Industrial Hygiene
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] mb-4">
+            ระบบตรวจวัดและประเมิน<br />
+            <span class="text-ax-yellow">แสงสว่าง · เสียงดัง · ความร้อน</span>
+          </h1>
+          <p class="text-base sm:text-lg text-gray-300 max-w-2xl leading-relaxed mb-7">
+            แพลตฟอร์มปฏิบัติงานสำหรับ <strong>จป.วิชาชีพ</strong> เพื่อการตรวจวัด วิเคราะห์ และเฝ้าระวังสภาวะแวดล้อมในการทำงานเชิงรุก เทียบเกณฑ์มาตรฐานตามกฎหมายความปลอดภัยฯ และสนับสนุนการจัดทำข้อเสนอแนะมาตรการควบคุมความเสี่ยงอย่างเป็นระบบ
+          </p>
+
+          <!-- Quick Action Buttons -->
+          <div class="flex flex-wrap gap-3">
+            <a href="#modules" class="inline-flex items-center gap-2 bg-ax-yellow hover:bg-ax-yellowHover text-ax-black font-bold text-sm px-5 py-3 rounded transition-colors">
+              เข้าสู่เครื่องมือตรวจวัด
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <a href="#standards" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm px-5 py-3 rounded transition-colors">
+              ตรวจสอบค่ามาตรฐานกฎหมาย
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Metadata Panel -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/[0.04] border border-white/15 border-l-4 border-l-ax-yellow rounded p-5 sm:p-6 text-sm">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-gray-400">Legal Basis</span>
+              <span class="font-medium text-white text-right">กฎกระทรวงฯ ความร้อน แสง เสียง พ.ศ. 2559</span>
+            </div>
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-gray-400">Role / Scope</span>
+              <span class="font-medium text-white text-right">จป.วิชาชีพ (ตรวจประเมินและเฝ้าระวัง)</span>
+            </div>
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-gray-400">Parameters</span>
+              <span class="font-mono text-xs text-ax-yellow font-semibold">LUX · dB(A) · WBGT</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-gray-400">Inspection Date</span>
+              <span id="live-clock" class="font-mono text-xs text-gray-200">--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER
+  ====================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16 sm:space-y-20">
+
+    <!-- ===================================================================
+         SECTION 01: MONITORING MODULES (LUX, SOUND, WBGT)
+    ==================================================================== -->
+    <section id="modules">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b-2 border-ax-black mb-8">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-ax-textMuted block mb-1">
+            01 / Workplace Monitoring Tools
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ax-black">
+            เครื่องมือตรวจวัดสภาวะแวดล้อมในการทำงาน
+          </h2>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative flex-1 sm:flex-initial">
+            <input
+              id="module-search"
+              type="text"
+              placeholder="ค้นหา แสง, เสียง, ความร้อน..."
+              class="w-full sm:w-60 bg-white border border-ax-border rounded px-3.5 py-2 pl-9 text-sm text-ax-textPrimary placeholder-ax-textMuted focus:outline-none focus:border-ax-black transition-colors"
+            />
+            <svg class="w-4 h-4 text-ax-textMuted absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.25 5.25a7.5 7.5 0 0011.4 11.4z"/>
+            </svg>
+          </div>
+          <button
+            id="btn-reset-filter"
+            type="button"
+            onclick="resetSearch()"
+            class="hidden bg-ax-surfaceAlt hover:bg-ax-border text-ax-black text-xs font-semibold px-3 py-2.5 rounded border border-ax-border transition-colors"
+          >
+            ล้างคำค้น
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="modules-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- CARD 1: แสงสว่าง (LUX MONITORING) -->
+        <article
+          class="module-card bg-ax-surface border border-ax-border border-t-4 border-t-ax-yellow rounded shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden"
+          data-keywords="แสง แสงสว่าง lux lighting illumination ลักซ์ สว่าง"
+        >
+          <div class="p-6">
+            <!-- Top Badge Row -->
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="font-mono text-xs font-bold bg-ax-black text-ax-yellow px-2.5 py-1 rounded">
+                MOD-01 · LUX
+              </span>
+              <span class="font-mono text-[11px] font-semibold bg-ax-yellowSoft text-ax-black border border-ax-yellow px-2 py-0.5 rounded">
+                Lighting
+              </span>
+            </div>
+
+            <!-- Icon & Title -->
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-12 h-12 rounded bg-ax-yellowSoft border border-ax-yellow flex items-center justify-center shrink-0 text-ax-black">
+                <!-- Sun / Lux SVG -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-ax-black leading-snug">
+                  ตรวจวัดความเข้มแสงสว่าง
+                </h3>
+                <p class="font-mono text-xs text-ax-textMuted mt-0.5">
+                  Lux-Monitoring System
+                </p>
+              </div>
+            </div>
+
+            <p class="text-sm text-ax-textSecondary leading-relaxed mb-5">
+              ตรวจวัดและประเมินความเข้มของแสงสว่าง ณ จุดปฏิบัติงานและพื้นที่ทั่วไป (หน่วย Lux) เพื่อเทียบเกณฑ์มาตรฐานตามลักษณะงาน ลดความเมื่อยล้าทางสายตา และป้องกันอุบัติเหตุจากทัศนวิสัยไม่เพียงพอ
+            </p>
+
+            <!-- Technical Spec Box -->
+            <div class="bg-ax-bg border border-ax-border rounded p-3.5 space-y-1.5 text-xs mb-2">
+              <div class="flex justify-between">
+                <span class="text-ax-textMuted font-mono">UNIT</span>
+                <span class="font-mono font-semibold text-ax-black">Lux (lx)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-ax-textMuted font-mono">BENCHMARK</span>
+                <span class="font-semibold text-ax-black">≥ 100 – 1,000+ Lux (ตามลักษณะงาน)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Footer -->
+          <div class="px-6 py-4 bg-ax-bg/60 border-t border-ax-border flex flex-col gap-2.5">
+            <a
+              href="https://thirut2429.github.io/Lux-Monitoring/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 bg-ax-yellow hover:bg-ax-yellowHover text-ax-black font-bold text-sm px-4 py-2.5 rounded transition-colors"
+            >
+              เปิดระบบตรวจวัดแสง
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5H3v16h16v-2"/></svg>
+            </a>
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onclick="openPreviewModal('ระบบตรวจวัดแสงสว่าง (Lux Monitoring)', 'MOD-01 · LUX', 'https://thirut2429.github.io/Lux-Monitoring/')"
+                class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-ax-black hover:text-white text-ax-black border border-ax-border hover:border-ax-black font-semibold text-xs px-3 py-2 rounded transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                เปิดดูในหน้านี้
+              </button>
+              <button
+                type="button"
+                onclick="copyToClipboard('https://thirut2429.github.io/Lux-Monitoring/', 'ลิงก์ระบบตรวจวัดแสง')"
+                class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-ax-surfaceAlt text-ax-textSecondary border border-ax-border font-semibold text-xs px-3 py-2 rounded transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                คัดลอกลิงก์
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 2: เสียง (SOUND MONITORING) -->
+        <article
+          class="module-card bg-ax-surface border border-ax-border border-t-4 border-t-ax-black rounded shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden"
+          data-keywords="เสียง เสียงดัง sound noise db decibel เดซิเบล twa"
+        >
+          <div class="p-6">
+            <!-- Top Badge Row -->
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="font-mono text-xs font-bold bg-ax-black text-ax-yellow px-2.5 py-1 rounded">
+                MOD-02 · dB(A)
+              </span>
+              <span class="font-mono text-[11px] font-semibold bg-ax-infoBg text-ax-info border border-blue-200 px-2 py-0.5 rounded">
+                Noise Exposure
+              </span>
+            </div>
+
+            <!-- Icon & Title -->
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-12 h-12 rounded bg-ax-infoBg border border-blue-200 flex items-center justify-center shrink-0 text-ax-info">
+                <!-- Sound Wave SVG -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-ax-black leading-snug">
+                  ตรวจวัดระดับเสียง
+                </h3>
+                <p class="font-mono text-xs text-ax-textMuted mt-0.5">
+                  Sound-Monitoring System
+                </p>
+              </div>
+            </div>
+
+            <p class="text-sm text-ax-textSecondary leading-relaxed mb-5">
+              ตรวจวัดและวิเคราะห์ระดับเสียงเฉลี่ยตลอดระยะเวลาการทำงาน (TWA) และระดับเสียงสูงสุด (Peak) เพื่อประเมินความเสี่ยงต่อการสูญเสียการได้ยิน และกำหนดเขตพื้นที่โครงการอนุรักษ์การได้ยิน (HCP)
+            </p>
+
+            <!-- Technical Spec Box -->
+            <div class="bg-ax-bg border border-ax-border rounded p-3.5 space-y-1.5 text-xs mb-2">
+              <div class="flex justify-between">
+                <span class="text-ax-textMuted font-mono">UNIT</span>
+                <span class="font-mono font-semibold text-ax-black">dB(A) / TWA 8 hr</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-ax-textMuted font-mono">LIMIT</span>
+                <span class="font-semibold text-ax-black">≤ 85 dB(A) (เฉลี่ย 8 ชม.)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Footer -->
+          <div class="px-6 py-4 bg-ax-bg/60 border-t border-ax-border flex flex-col gap-2.5">
+            <a
+              href="https://thirut2429.github.io/Sound-Monitoring/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 bg-ax-black hover:bg-ax-charcoal text-white font-bold text-sm px-4 py-2.5 rounded transition-colors"
+            >
+              เปิดระบบตรวจวัดเสียง
+              <svg class="w-4 h-4 text-ax-yellow" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5H3v16h16v-2"/></svg>
+            </a>
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onclick="openPreviewModal('ระบบตรวจวัดระดับเสียง (Sound Monitoring)', 'MOD-02 · dB(A)', 'https://thirut2429.github.io/Sound-Monitoring/')"
+                class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-ax-black hover:text-white text-ax-black border border-ax-border hover:border-ax-black font-semibold text-xs px-3 py-2 rounded transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                เปิดดูในหน้านี้
+              </button>
+              <button
+                type="button"
+                onclick="copyToClipboard('https://thirut2429.github.io/Sound-Monitoring/', 'ลิงก์ระบบตรวจวัดเสียง')"
+                class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-ax-surfaceAlt text-ax-textSecondary border border-ax-border font-semibold text-xs px-3 py-2 rounded transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                คัดลอกลิงก์
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 3: ความร้อน (WBGT) -->
+        <article
+          class="module-card bg-ax-surface border border-ax-border border-t-4 border-t-ax-danger rounded shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden"
+          data-keywords="ความร้อน ร้อน wbgt heat thermal temperature อุณหภูมิ"
+        >
+          <div class="p-6">
+            <!-- Top Badge Row -->
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="font-mono text-xs font-bold bg-ax-black text-ax-yellow px-2.5 py-1 rounded">
+                MOD-03 · WBGT
+              </span>
+              <span class="font-mono text-[11px] font-semibold bg-ax-dangerBg text-ax-danger border border-red-200 px-2 py-0.5 rounded">
+                Heat Stress
+              </span>
+            </div>
+
+            <!-- Icon & Title -->
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-12 h-12 rounded bg-ax-dangerBg border border-red-200 flex items-center justify-center shrink-0 text-ax-danger">
+                <!-- Thermometer SVG -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"/>
+                  <circle cx="11.5" cy="17.5" r="1.5" fill="currentColor"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-ax-black leading-snug">
+                  ตรวจวัดความร้อน (WBGT)
+                </h3>
+                <p class="font-mono text-xs text-ax-textMuted mt-0.5">
+                  Wet Bulb Globe Temperature
+                </p>
+              </div>
+            </div>
+
+            <p class="text-sm text-ax-textSecondary leading-relaxed mb-5">
+              ประเมินดัชนีความร้อน WBGT ตามระดับภาระงาน (เบา / ปานกลาง / หนัก) เพื่อวางแผนการหมุนเวียนงาน กำหนดรอบพัก และป้องกันอันตรายจากความเครียดเนื่องจากความร้อน (Heat Stress)
+            </p>
+
+            <!-- Technical Spec Box -->
+            <div class="bg-ax-bg border border-ax-border rounded p-3.5 space-y-1.5 text-xs mb-2">
+              <div class="flex justify-between">
+                <span class="text-ax-textMuted font-mono">UNIT</span>
+                <span class="font-mono font-semibold text-ax-black">°C (WBGT Index)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-ax-textMuted font-mono">LIMIT</span>
+                <span class="font-semibold text-ax-black">≤ 30°C / 32°C / 34°C</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Footer -->
+          <div class="px-6 py-4 bg-ax-bg/60 border-t border-ax-border flex flex-col gap-2.5">
+            <a
+              href="https://thirut2429.github.io/WBGT/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 bg-ax-black hover:bg-ax-charcoal text-white font-bold text-sm px-4 py-2.5 rounded transition-colors"
+            >
+              เปิดระบบตรวจวัดความร้อน
+              <svg class="w-4 h-4 text-ax-yellow" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5H3v16h16v-2"/></svg>
+            </a>
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onclick="openPreviewModal('ระบบตรวจวัดความร้อน (WBGT)', 'MOD-03 · WBGT', 'https://thirut2429.github.io/WBGT/')"
+                class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-ax-black hover:text-white text-ax-black border border-ax-border hover:border-ax-black font-semibold text-xs px-3 py-2 rounded transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                เปิดดูในหน้านี้
+              </button>
+              <button
+                type="button"
+                onclick="copyToClipboard('https://thirut2429.github.io/WBGT/', 'ลิงก์ระบบตรวจวัดความร้อน WBGT')"
+                class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-ax-surfaceAlt text-ax-textSecondary border border-ax-border font-semibold text-xs px-3 py-2 rounded transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                คัดลอกลิงก์
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="empty-state" class="hidden bg-white border border-ax-border rounded p-10 text-center">
+        <p class="font-bold text-ax-black mb-1">ไม่พบระบบตรวจวัดที่ตรงกับคำค้นหา</p>
+        <p class="text-sm text-ax-textSecondary mb-4">ลองค้นหาด้วยคำว่า "แสง", "เสียง", หรือ "ความร้อน"</p>
+        <button type="button" onclick="resetSearch()" class="bg-ax-yellow hover:bg-ax-yellowHover text-ax-black font-bold text-xs px-4 py-2 rounded">
+          แสดงทั้งหมด
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 02: SAFETY BOOK REFERENCE STANDARDS (INTERACTIVE TABS)
+    ==================================================================== -->
+    <section id="standards">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b-2 border-ax-black mb-8">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-ax-textMuted block mb-1">
+            02 / Statutory Standards Reference
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ax-black">
+            ตารางเทียบค่ามาตรฐานตามกฎหมายความปลอดภัยฯ
+          </h2>
+        </div>
+        <p class="text-sm text-ax-textSecondary max-w-md md:text-right">
+          สรุปเกณฑ์อ้างอิงสำหรับ จป.วิชาชีพ ตามกฎกระทรวงกำหนดมาตรฐานในการบริหาร จัดการ และดำเนินการด้านความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงานเกี่ยวกับความร้อน แสงสว่าง และเสียง พ.ศ. 2559
+        </p>
+      </div>
+
+      <!-- Blueprint Style Split Container -->
+      <div class="bg-white border border-ax-border rounded shadow-sm grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+        <!-- Sidebar Tabs (Graphite Black) -->
+        <aside class="lg:col-span-3 bg-ax-black text-white p-5 flex flex-row lg:flex-col gap-2 overflow-x-auto">
+          <div class="hidden lg:block font-mono text-[11px] uppercase tracking-widest text-ax-yellow mb-3">
+            Standard Index
+          </div>
+          <button
+            type="button"
+            onclick="switchStandardTab('lux')"
+            id="tab-lux"
+            class="std-tab flex items-center gap-3 px-3.5 py-2.5 text-sm font-semibold text-left rounded border-l-4 border-ax-yellow bg-ax-yellow/10 text-white whitespace-nowrap transition-colors"
+          >
+            <span class="font-mono text-xs text-ax-yellow">01</span>
+            แสงสว่าง (Lux)
+          </button>
+          <button
+            type="button"
+            onclick="switchStandardTab('sound')"
+            id="tab-sound"
+            class="std-tab flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium text-left rounded border-l-4 border-transparent text-gray-300 hover:bg-white/5 whitespace-nowrap transition-colors"
+          >
+            <span class="font-mono text-xs text-ax-yellow">02</span>
+            ระดับเสียง (dB)
+          </button>
+          <button
+            type="button"
+            onclick="switchStandardTab('wbgt')"
+            id="tab-wbgt"
+            class="std-tab flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium text-left rounded border-l-4 border-transparent text-gray-300 hover:bg-white/5 whitespace-nowrap transition-colors"
+          >
+            <span class="font-mono text-xs text-ax-yellow">03</span>
+            ความร้อน (WBGT)
+          </button>
+        </aside>
+
+        <!-- Tab Content Panels -->
+        <div class="lg:col-span-9 p-6 sm:p-8">
+          <!-- Panel 1: LUX -->
+          <div id="panel-lux" class="std-panel space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs font-bold bg-ax-black text-ax-yellow px-2.5 py-1 rounded">
+                STANDARD 01 · ILLUMINATION
+              </span>
+              <a href="https://thirut2429.github.io/Lux-Monitoring/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-ax-black underline decoration-ax-yellow decoration-2 underline-offset-4 hover:text-ax-textSecondary">
+                ไปที่ระบบ Lux-Monitoring →
+              </a>
+            </div>
+            <h3 class="text-xl font-extrabold text-ax-black">เกณฑ์ความเข้มของแสงสว่างขั้นต่ำ (ตัวอย่างพื้นที่ทั่วไป)</h3>
+            <div class="overflow-x-auto border border-ax-border rounded">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-ax-bg border-b border-ax-border font-mono text-xs uppercase text-ax-textMuted">
+                  <tr>
+                    <th class="px-4 py-3">ลักษณะพื้นที่ / งาน</th>
+                    <th class="px-4 py-3 text-right">ค่ามาตรฐานขั้นต่ำ</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-ax-border">
+                  <tr>
+                    <td class="px-4 py-3 text-ax-textPrimary">ทางเดิน ห้องเก็บของ พื้นที่ขนถ่ายทั่วไป</td>
+                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-black">≥ 50 – 100 Lux</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 text-ax-textPrimary">งานประกอบชิ้นส่วนทั่วไป / พื้นที่การผลิตมาตรฐาน</td>
+                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-black">≥ 200 – 300 Lux</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 text-ax-textPrimary">สำนักงาน งานเขียนแบบ อ่านเอกสาร คอมพิวเตอร์</td>
+                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-black">≥ 300 – 500 Lux</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 text-ax-textPrimary">งานตรวจสอบคุณภาพละเอียดสูง / ชิ้นส่วนขนาดเล็กมาก</td>
+                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-black">≥ 1,000 – 2,000 Lux</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Panel 2: SOUND -->
+          <div id="panel-sound" class="std-panel hidden space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs font-bold bg-ax-black text-ax-yellow px-2.5 py-1 rounded">
+                STANDARD 02 · NOISE EXPOSURE
+              </span>
+              <a href="https://thirut2429.github.io/Sound-Monitoring/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-ax-black underline decoration-ax-yellow decoration-2 underline-offset-4 hover:text-ax-textSecondary">
+                ไปที่ระบบ Sound-Monitoring →
+              </a>
+            </div>
+            <h3 class="text-xl font-extrabold text-ax-black">มาตรฐานระดับเสียงที่ยอมให้ลูกจ้างได้รับ</h3>
+            <div class="overflow-x-auto border border-ax-border rounded">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-ax-bg border-b border-ax-border font-mono text-xs uppercase text-ax-textMuted">
+                  <tr>
+                    <th class="px-4 py-3">เกณฑ์การประเมิน</th>
+                    <th class="px-4 py-3 text-right">ค่ามาตรฐาน (dB)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-ax-border">
+                  <tr>
+                    <td class="px-4 py-3 text-ax-textPrimary">ระดับเสียงเฉลี่ยตลอดระยะเวลาทำงาน 8 ชั่วโมง (TWA)</td>
+                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-black">≤ 85 dB(A)</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 text-ax-textPrimary">ระดับเสียงที่ต้องจัดทำโครงการอนุรักษ์การได้ยิน (Action Level)</td>
+                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-danger">≥ 85 dB(A)</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 text-ax-textPrimary">ระดับเสียงสูงสุดที่ห้ามลูกจ้างได้รับโดยไม่ป้องกัน (Peak)</td>
+                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-danger">≤ 140 dB(C)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Panel 3: WBGT -->
+          <div id="panel-wbgt" class="std-panel hidden space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs font-bold bg-ax-black text-ax-yellow px-2.5 py-1 rounded">
+                STANDARD 03 · THERMAL STRESS
+              </span>
+              <a href="https://thirut2429.github.io/WBGT/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-ax-black underline decoration-ax-yellow decoration-2 underline-offset-4 hover:text-ax-textSecondary">
+                ไปที่ระบบ WBGT →
+              </a>
+            </div>
+            <h3 class="text-xl font-extrabold text-ax-black">ค่ามาตรฐานระดับความร้อน (WBGT) ตามลักษณะงาน</h3>
+            <div class="overflow-x-auto border border-ax-border rounded">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-ax-bg border-b border-ax-border font-mono text-xs uppercase text-ax-textMuted">
+                  <tr>
+                    <th class="px-4 py-3">ลักษณะงาน (Workload)</th>
+                    <th class="px-4 py-3 text-right">ค่า WBGT เฉลี่ย 2 ชม. สูงสุด</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-ax-border">
+                  <tr>
+                    <td class="px-4 py-3 text-ax-textPrimary">งานเบา (Light Work) — นั่งหรือยืนควบคุมเครื่องจักรเบา</td>
+                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-success">≤ 34.0 °C</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 text-ax-textPrimary">งานปานกลาง (Moderate Work) — เดินยกของ ประกอบชิ้นงานต่อเนื่อง</td>
+                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-black">≤ 32.0 °C</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 text-ax-textPrimary">งานหนัก (Heavy Work) — ยกของหนัก ขุด ตัก งานใช้แรงมาก</td>
+                    <td class="px-4 py-3 text-right font-mono font-bold text-ax-danger">≤ 30.0 °C</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 03: OPERATIONAL GUIDELINES (CALLOUTS)
+    ==================================================================== -->
+    <section id="guidelines">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white border border-ax-border border-l-4 border-l-ax-yellow rounded p-6">
+          <h3 class="font-bold text-base text-ax-black mb-2 flex items-center gap-2">
+            <span class="w-5 h-5 rounded bg-ax-yellow text-ax-black font-mono text-xs font-extrabold inline-flex items-center justify-center">!</span>
+            บทบาทการเฝ้าระวังและรายงานผลของ จป.วิชาชีพ
+          </h3>
+          <p class="text-sm text-ax-textSecondary leading-relaxed">
+            ดำเนินการตรวจวัดสภาวะแวดล้อมอย่างน้อยปีละ 1 ครั้ง หรือเมื่อมีการเปลี่ยนแปลงกระบวนการผลิต/เครื่องจักร พร้อมจัดทำรายงานผลการตรวจวัดเสนอต่อนายจ้างและคณะกรรมการความปลอดภัยฯ (คปอ.) เพื่อทบทวนมาตรการป้องกันอย่างต่อเนื่อง
+          </p>
+        </div>
+
+        <div class="bg-ax-dangerBg border border-red-200 border-l-4 border-l-ax-danger rounded p-6">
+          <h3 class="font-bold text-base text-ax-danger mb-2 flex items-center gap-2">
+            <span class="w-5 h-5 rounded bg-ax-danger text-white font-mono text-xs font-extrabold inline-flex items-center justify-center">⚠</span>
+            มาตรการดำเนินการเมื่อพบค่าเกินมาตรฐาน (Hierarchy of Controls)
+          </h3>
+          <p class="text-sm text-ax-textSecondary leading-relaxed">
+            เร่งเสนอแนะแนวทางปรับปรุงแก้ไขตามลำดับชั้นการควบคุมความเสี่ยง โดยเน้นการปรับปรุงทางวิศวกรรม (Engineering Controls) ควบคู่กับการบริหารจัดการเวลาทำงาน ติดตั้งป้ายเตือนเขตอันตราย และจัดหาอุปกรณ์ PPE ที่เหมาะสมให้ผู้ปฏิบัติงานสวมใส่ทันที
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="bg-ax-black text-gray-400 border-t-4 border-ax-yellow mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-3">
+        <div class="w-7 h-7 rounded bg-white p-0.5 flex items-center justify-center overflow-hidden shrink-0">
+          <img
+            src="https://drive.google.com/thumbnail?id=11dylCDhtUDKKZsWAmB88QuKrIRVO-rJi&sz=w128"
+            alt="โลโก้ จป.วิชาชีพ"
+            class="w-full h-full object-contain"
+            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='https://lh3.googleusercontent.com/d/11dylCDhtUDKKZsWAmB88QuKrIRVO-rJi';}else{this.style.display='none';this.nextElementSibling.classList.remove('hidden');}"
+          />
+          <span class="hidden w-full h-full bg-ax-yellow text-ax-black font-extrabold flex items-center justify-center text-[10px]">จป.</span>
+        </div>
+        <span class="text-gray-200 font-semibold">ศูนย์ปฏิบัติการตรวจวัดสภาวะแวดล้อม · จป.วิชาชีพ</span>
+        <span class="hidden sm:inline text-gray-600">|</span>
+        <span class="hidden sm:inline">Industrial Hygiene &amp; Safety</span>
+      </div>
+      <div class="font-mono text-[11px] text-gray-400 flex flex-wrap justify-center gap-4">
+        <a href="https://thirut2429.github.io/Lux-Monitoring/" target="_blank" rel="noopener noreferrer" class="hover:text-ax-yellow">LUX</a>
+        <a href="https://thirut2429.github.io/Sound-Monitoring/" target="_blank" rel="noopener noreferrer" class="hover:text-ax-yellow">SOUND</a>
+        <a href="https://thirut2429.github.io/WBGT/" target="_blank" rel="noopener noreferrer" class="hover:text-ax-yellow">WBGT</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       IN-PAGE PREVIEW MODAL (IFRAME WORKSPACE)
+  ====================================================================== -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+    <div class="bg-white w-full max-w-6xl h-[90vh] rounded border border-ax-border shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="bg-ax-black text-white px-4 sm:px-6 py-3.5 border-b-2 border-ax-yellow flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="modal-badge" class="font-mono text-[11px] font-bold bg-ax-yellow text-ax-black px-2 py-0.5 rounded shrink-0">MOD</span>
+          <h3 id="modal-title" class="font-bold text-sm sm:text-base truncate">กำลังโหลดระบบ...</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            id="modal-external-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-1.5 rounded transition-colors inline-flex items-center gap-1.5"
+          >
+            เปิดแท็บใหม่
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14"/></svg>
+          </a>
+          <button
+            type="button"
+            onclick="closePreviewModal()"
+            class="bg-ax-yellow hover:bg-ax-yellowHover text-ax-black font-bold text-xs px-3 py-1.5 rounded transition-colors"
+          >
+            ปิด ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Iframe Container -->
+      <div class="relative flex-1 bg-ax-bg">
+        <iframe
+          id="modal-iframe"
+          src=""
+          title="Monitoring Tool Preview"
+          class="w-full h-full border-0"
+          allow="microphone; geolocation"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION
+  ====================================================================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 bg-ax-black text-white border-l-4 border-ax-yellow rounded px-4 py-3 text-sm font-semibold shadow-lg opacity-0 translate-y-3 pointer-events-none transition-all duration-200"
+  >
+    คัดลอกเรียบร้อยแล้ว
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT
+  ====================================================================== -->
+  <script>
+    // 1. Live Clock in Hero Metadata
+    function updateClock() {
+      try {
+        const now = new Date();
+        const formatted = now.toLocaleDateString('th-TH', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        }) + ' · ' + now.toLocaleTimeString('th-TH', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+        const el = document.getElementById('live-clock');
+        if (el) el.textContent = formatted;
+      } catch (err) {
+        console.error('Clock update error:', err);
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 2. Toast Notification Helper
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      }, 2400);
+    }
+
+    // 3. Copy to Clipboard (iFrame-safe using execCommand)
+    function copyToClipboard(text, label) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        const success = document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        if (success) {
+          showToast(`คัดลอก${label}เรียบร้อยแล้ว`);
+        } else {
+          showToast(`URL: ${text}`);
+        }
+      } catch (err) {
+        console.error('Copy error:', err);
+        showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกจากลิงก์โดยตรง');
+      }
+    }
+
+    // 4. Module Search Filter
+    const searchInput = document.getElementById('module-search');
+    const resetBtn = document.getElementById('btn-reset-filter');
+    const moduleCards = document.querySelectorAll('.module-card');
+    const emptyState = document.getElementById('empty-state');
+
+    function filterModules() {
+      const query = (searchInput.value || '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      moduleCards.forEach((card) => {
+        const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+        const text = card.textContent.toLowerCase();
+        const match = !query || keywords.includes(query) || text.includes(query);
+
+        card.classList.toggle('hidden', !match);
+        if (match) visibleCount++;
+      });
+
+      resetBtn.classList.toggle('hidden', query.length === 0);
+      emptyState.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    function resetSearch() {
+      searchInput.value = '';
+      filterModules();
+      searchInput.focus();
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', filterModules);
+    }
+
+    // 5. Standard Reference Tabs
+    function switchStandardTab(tabKey) {
+      const tabs = document.querySelectorAll('.std-tab');
+      const panels = document.querySelectorAll('.std-panel');
+
+      tabs.forEach((tab) => {
+        tab.classList.remove('border-ax-yellow', 'bg-ax-yellow/10', 'text-white', 'font-semibold');
+        tab.classList.add('border-transparent', 'text-gray-300', 'font-medium');
+      });
+
+      panels.forEach((panel) => panel.classList.add('hidden'));
+
+      const activeTab = document.getElementById(`tab-${tabKey}`);
+      const activePanel = document.getElementById(`panel-${tabKey}`);
+
+      if (activeTab) {
+        activeTab.classList.remove('border-transparent', 'text-gray-300', 'font-medium');
+        activeTab.classList.add('border-ax-yellow', 'bg-ax-yellow/10', 'text-white', 'font-semibold');
+      }
+      if (activePanel) {
+        activePanel.classList.remove('hidden');
+      }
+    }
+
+    // 6. In-Page Preview Modal
+    const modal = document.getElementById('preview-modal');
+    const modalIframe = document.getElementById('modal-iframe');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBadge = document.getElementById('modal-badge');
+    const modalExternalLink = document.getElementById('modal-external-link');
+
+    function openPreviewModal(title, badge, url) {
+      modalTitle.textContent = title;
+      modalBadge.textContent = badge;
+      modalExternalLink.href = url;
+      modalIframe.src = url;
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closePreviewModal() {
+      modal.classList.add('hidden');
+      modalIframe.src = '';
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // Close modal on Escape key or backdrop click
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closePreviewModal();
+      }
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closePreviewModal();
+      }
+    });
+  </script>
 </body>
 </html>
